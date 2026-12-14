@@ -57,7 +57,7 @@ const FormattedMessageText = ({ text }) => {
 
 const AIChatbot = ({ isMobile = false }) => {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
 
   const [isOpen, setIsOpen] = useState(false);
   const [botConfig, setBotConfig] = useState({
@@ -624,6 +624,8 @@ const AIChatbot = ({ isMobile = false }) => {
     ((refs.medicines && refs.medicines.length > 0) ||
       (refs.labTests && refs.labTests.length > 0) ||
       (refs.doctors && refs.doctors.length > 0));
+
+  if (!user || !token) return null;
 
   return (
     <>

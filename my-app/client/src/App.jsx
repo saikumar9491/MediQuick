@@ -133,7 +133,7 @@ const GoogleOneTapPrompt = () => {
 
 function AppLayout({ medicines, featured, loading }) {
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, token } = useAuth();
 
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
 
@@ -147,14 +147,14 @@ function AppLayout({ medicines, featured, loading }) {
 
   // 🛡️ Added /verify-otp to hidden routes to maintain focus
   const hideNavbarRoutes = ['/verify-otp', '/reset-password', '/admin'];
-  const hideChatRoutes = ['/admin', '/verify-otp', '/reset-password'];
+  const hideChatRoutes = ['/admin', '/verify-otp', '/reset-password', '/login', '/signup', '/forgot-password'];
   const hideFooterRoutes = ['/admin', '/verify-otp', '/reset-password'];
 
   const shouldHideNavbar =
     hideNavbarRoutes.some(r => location.pathname.startsWith(r)) ||
     location.pathname === '/admin' ||
     location.pathname.startsWith('/admin');
-  const shouldHideChat = hideChatRoutes.some(r => location.pathname.startsWith(r));
+  const shouldHideChat = !user || !token || hideChatRoutes.some(r => location.pathname.startsWith(r));
   const shouldHideFooter = 
     hideFooterRoutes.some(r => location.pathname.startsWith(r)) || 
     location.pathname.startsWith('/admin') || 
