@@ -205,7 +205,7 @@ const BrandPage = () => {
               <section key={category} className="mb-10">
                 <div className="flex items-center justify-between mb-4 px-2">
                   <h2 className="text-lg font-bold text-slate-900">{category}</h2>
-                  <button className="flex items-center gap-1 text-[11px] font-bold text-[#ff6f61] hover:underline uppercase tracking-widest">
+                  <button className="flex items-center gap-1 text-[11px] font-bold text-red-600 hover:text-red-700 hover:underline uppercase tracking-widest">
                     see all <ChevronRight size={14} />
                   </button>
                 </div>

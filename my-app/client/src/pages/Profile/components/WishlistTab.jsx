@@ -135,7 +135,7 @@ const WishlistTab = ({ token }) => {
                   <button
                     onClick={() => handleAddToCart(prod)}
                     disabled={oos || addingId === prod._id}
-                    className="w-full py-2 bg-blue-50 hover:bg-blue-600 hover:text-white rounded-xl text-xs font-semibold text-blue-600 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    className="w-full py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
                   >
                     {addingId === prod._id ? (
                       <Loader2 size={13} className="animate-spin" />

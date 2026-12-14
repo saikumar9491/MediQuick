@@ -225,7 +225,7 @@ const Checkout = () => {
           </p>
           <button
             onClick={() => navigate('/my-orders')}
-            className="mt-10 w-full rounded-2xl bg-slate-900 py-4 text-xs font-black uppercase tracking-[0.3em] text-white shadow-xl transition-all hover:bg-[#00a2a4]"
+            className="mt-10 w-full rounded-2xl bg-slate-900 py-4 text-xs font-black uppercase tracking-[0.3em] text-white shadow-xl transition-all hover:bg-[#0057FF]"
           >
             Track Order
           </button>
@@ -246,17 +246,17 @@ const Checkout = () => {
               <motion.div
                 initial={false}
                 animate={{
-                  backgroundColor: activeStep >= step ? '#00a2a4' : '#ffffff',
-                  borderColor: activeStep >= step ? '#00a2a4' : '#e2e8f0',
+                  backgroundColor: activeStep >= step ? '#0057FF' : '#ffffff',
+                  borderColor: activeStep >= step ? '#0057FF' : '#e2e8f0',
                   scale: activeStep === step ? 1.1 : 1
                 }}
                 className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-xs font-black transition-all duration-500 ${
-                  activeStep >= step ? 'text-white shadow-lg shadow-teal-100' : 'text-slate-300'
+                  activeStep >= step ? 'text-white shadow-lg shadow-blue-100' : 'text-slate-300'
                 }`}
               >
                 {activeStep > step ? <CheckCircle2 size={18} strokeWidth={3} /> : step}
               </motion.div>
-              <span className={`mt-4 text-[9px] font-black uppercase tracking-[0.2em] ${activeStep >= step ? 'text-[#00a2a4]' : 'text-slate-400'}`}>
+              <span className={`mt-4 text-[9px] font-black uppercase tracking-[0.2em] ${activeStep >= step ? 'text-[#0057FF]' : 'text-slate-400'}`}>
                 {step === 1 ? 'Identity' : step === 2 ? 'Review' : 'Payment'}
               </span>
             </div>
@@ -271,20 +271,20 @@ const Checkout = () => {
             <section className={`overflow-hidden rounded-[2.5rem] bg-white p-10 shadow-xl shadow-slate-200/50 border border-white transition-all duration-500 ${activeStep !== 1 && 'opacity-50 grayscale scale-[0.98]'}`}>
               <div className="mb-10 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-[#00a2a4]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#0057FF]">
                     <MapPin size={24} />
                   </div>
                   <div>
-                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Identity & <span className="text-[#00a2a4]">Shipping</span></h2>
+                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Identity & <span className="text-[#0057FF]">Shipping</span></h2>
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Satellite delivery coordinates required</p>
                   </div>
                 </div>
                 {activeStep === 1 && (
                   <button 
                     onClick={handleGetExactLocation} 
-                    className="hidden sm:flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-[#00a2a4] transition-all"
+                    className="hidden sm:flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-white hover:bg-[#0057FF] transition-all"
                   >
-                    {isLocating ? <Loader2 size={14} className="animate-spin" /> : <Zap size={14} className="fill-current text-teal-400" />}
+                    {isLocating ? <Loader2 size={14} className="animate-spin" /> : <Zap size={14} className="fill-current text-blue-400" />}
                     {isLocating ? 'Locating...' : 'Smart Detect'}
                   </button>
                 )}
@@ -300,7 +300,7 @@ const Checkout = () => {
                         value={addressData.name}
                         placeholder="e.g. John Doe" 
                         onChange={(e) => setAddressData({...addressData, name: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
@@ -310,7 +310,7 @@ const Checkout = () => {
                         value={addressData.phone}
                         placeholder="+91 98765 43210" 
                         onChange={(e) => setAddressData({...addressData, phone: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
@@ -320,7 +320,7 @@ const Checkout = () => {
                         value={addressData.pincode}
                         placeholder="143001" 
                         onChange={(e) => setAddressData({...addressData, pincode: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
@@ -330,7 +330,7 @@ const Checkout = () => {
                         value={addressData.building}
                         placeholder="e.g. Flat 402, Skyline" 
                         onChange={(e) => setAddressData({...addressData, building: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
@@ -340,7 +340,7 @@ const Checkout = () => {
                         value={addressData.area}
                         placeholder="e.g. Mall Road, Heritage Street" 
                         onChange={(e) => setAddressData({...addressData, area: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
@@ -350,14 +350,14 @@ const Checkout = () => {
                         value={addressData.district || addressData.city}
                         placeholder="Amritsar" 
                         onChange={(e) => setAddressData({...addressData, district: e.target.value, city: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
                       <label className="mb-2 block text-[10px] font-black uppercase tracking-widest text-slate-400">State / Country</label>
                       <div className="flex gap-2">
-                        <input type="text" value={addressData.state} onChange={(e) => setAddressData({...addressData, state: e.target.value})} className="w-1/2 rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all" />
-                        <input type="text" value={addressData.country} onChange={(e) => setAddressData({...addressData, country: e.target.value})} className="w-1/2 rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all" />
+                        <input type="text" value={addressData.state} onChange={(e) => setAddressData({...addressData, state: e.target.value})} className="w-1/2 rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all" />
+                        <input type="text" value={addressData.country} onChange={(e) => setAddressData({...addressData, country: e.target.value})} className="w-1/2 rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all" />
                       </div>
                     </div>
                     <div className="sm:col-span-2">
@@ -367,7 +367,7 @@ const Checkout = () => {
                         value={addressData.landmark}
                         placeholder="e.g. Near Golden Temple" 
                         onChange={(e) => setAddressData({...addressData, landmark: e.target.value})}
-                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#00a2a4] focus:bg-white transition-all"
+                        className="w-full rounded-2xl bg-slate-50 p-4 text-sm font-black outline-none border-2 border-transparent focus:border-[#0057FF] focus:bg-white transition-all"
                       />
                     </div>
                   </div>
@@ -377,7 +377,7 @@ const Checkout = () => {
                       <button 
                         key={type}
                         onClick={() => setAddressData({...addressData, type})}
-                        className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${addressData.type === type ? 'bg-[#00a2a4] text-white shadow-lg shadow-teal-100' : 'bg-slate-50 text-slate-400'}`}
+                        className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${addressData.type === type ? 'bg-[#0057FF] text-white shadow-lg shadow-blue-100' : 'bg-slate-50 text-slate-400'}`}
                       >
                         {type}
                       </button>
@@ -392,9 +392,9 @@ const Checkout = () => {
                   <button 
                     onClick={() => setActiveStep(2)} 
                     disabled={!addressData.building || !addressData.pincode || !isServiceable || validationLoading}
-                    className="w-full flex items-center justify-center gap-2 rounded-[2rem] bg-slate-900 py-6 text-xs font-black uppercase tracking-[0.2em] text-white shadow-xl transition-all hover:bg-[#00a2a4] disabled:bg-slate-50 disabled:text-slate-200"
+                    className="w-full flex items-center justify-center gap-2 rounded-[2rem] bg-slate-900 py-6 text-xs font-black uppercase tracking-[0.2em] text-white shadow-xl transition-all hover:bg-[#0057FF] disabled:bg-slate-50 disabled:text-slate-200"
                   >
-                    {validationLoading ? <Loader2 size={16} className="animate-spin text-[#00a2a4]" /> : 'Save & Continue'}
+                    {validationLoading ? <Loader2 size={16} className="animate-spin text-[#0057FF]" /> : 'Save & Continue'}
                   </button>
                 </div>
               ) : (
@@ -403,7 +403,7 @@ const Checkout = () => {
                     <p className="text-xs font-black text-slate-900 uppercase tracking-tight">{addressData.name} — {addressData.phone}</p>
                     <p className="mt-1 text-[9px] font-bold text-slate-400 uppercase tracking-widest">{addressData.area}, {addressData.district}, {addressData.state}, {addressData.country} ({addressData.pincode})</p>
                   </div>
-                  <button onClick={() => setActiveStep(1)} className="text-[10px] font-black text-[#00a2a4] uppercase tracking-widest hover:underline">Edit</button>
+                  <button onClick={() => setActiveStep(1)} className="text-[10px] font-black text-[#0057FF] uppercase tracking-widest hover:underline">Edit</button>
                 </div>
               )}
             </section>
@@ -428,7 +428,7 @@ const Checkout = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div 
                         onClick={() => setDeliveryType('standard')}
-                        className={`cursor-pointer p-6 rounded-[2rem] border-2 transition-all flex items-center justify-between ${deliveryType === 'standard' ? 'border-[#00a2a4] bg-teal-50' : 'border-slate-50 bg-slate-50'}`}
+                        className={`cursor-pointer p-6 rounded-[2rem] border-2 transition-all flex items-center justify-between ${deliveryType === 'standard' ? 'border-[#0057FF] bg-blue-50' : 'border-slate-50 bg-slate-50'}`}
                       >
                         <div>
                           <p className="text-[10px] font-black uppercase tracking-widest">Standard Delivery</p>
@@ -436,19 +436,19 @@ const Checkout = () => {
                             {deliveryEstimate ? `Estimated: ${deliveryEstimate.deliveryDateString}` : '2 — 3 Business Days'} | FREE
                           </p>
                         </div>
-                        <div className={`h-5 w-5 rounded-full border-2 ${deliveryType === 'standard' ? 'bg-[#00a2a4] border-[#00a2a4]' : 'border-slate-200'}`} />
+                        <div className={`h-5 w-5 rounded-full border-2 ${deliveryType === 'standard' ? 'bg-[#0057FF] border-[#0057FF]' : 'border-slate-200'}`} />
                       </div>
                       <div 
                         onClick={() => setDeliveryType('express')}
-                        className={`cursor-pointer p-6 rounded-[2rem] border-2 transition-all flex items-center justify-between ${deliveryType === 'express' ? 'border-[#00a2a4] bg-teal-50' : 'border-slate-50 bg-slate-50'}`}
+                        className={`cursor-pointer p-6 rounded-[2rem] border-2 transition-all flex items-center justify-between ${deliveryType === 'express' ? 'border-[#0057FF] bg-blue-50' : 'border-slate-50 bg-slate-50'}`}
                       >
                         <div>
                           <p className="text-[10px] font-black uppercase tracking-widest">Express Priority</p>
-                          <p className="text-[8px] font-bold text-[#00a2a4] uppercase mt-1">
+                          <p className="text-[8px] font-bold text-[#0057FF] uppercase mt-1">
                             {deliveryEstimate ? `Estimated: Priority (${deliveryEstimate.deliveryDateString})` : 'Same Day / Next Day'} | ₹99
                           </p>
                         </div>
-                        <div className={`h-5 w-5 rounded-full border-2 ${deliveryType === 'express' ? 'bg-[#00a2a4] border-[#00a2a4]' : 'border-slate-200'}`} />
+                        <div className={`h-5 w-5 rounded-full border-2 ${deliveryType === 'express' ? 'bg-[#0057FF] border-[#0057FF]' : 'border-slate-200'}`} />
                       </div>
                     </div>
                   </div>
@@ -470,7 +470,7 @@ const Checkout = () => {
 
                   <button 
                     onClick={() => setActiveStep(3)} 
-                    className="w-full rounded-[2rem] bg-slate-900 py-6 text-xs font-black uppercase tracking-[0.2em] text-white shadow-xl transition-all hover:bg-[#00a2a4]"
+                    className="w-full rounded-[2rem] bg-slate-900 py-6 text-xs font-black uppercase tracking-[0.2em] text-white shadow-xl transition-all hover:bg-[#0057FF]"
                   >
                     Proceed to Payment
                   </button>
@@ -502,11 +502,11 @@ const Checkout = () => {
                       <div 
                         key={method.id}
                         onClick={() => setPaymentMethod(method.id)}
-                        className={`cursor-pointer p-6 rounded-[2rem] border-2 transition-all flex flex-col items-center text-center gap-3 ${paymentMethod === method.id ? 'border-[#00a2a4] bg-teal-50' : 'border-slate-50 bg-slate-50'}`}
+                        className={`cursor-pointer p-6 rounded-[2rem] border-2 transition-all flex flex-col items-center text-center gap-3 ${paymentMethod === method.id ? 'border-[#0057FF] bg-blue-50' : 'border-slate-50 bg-slate-50'}`}
                       >
                         <span className="text-[10px] font-black uppercase tracking-tight">{method.label}</span>
                         <span className="text-[8px] font-bold text-slate-400 uppercase leading-none">{method.sub}</span>
-                        <div className={`h-4 w-4 rounded-full border-2 ${paymentMethod === method.id ? 'bg-[#00a2a4] border-[#00a2a4]' : 'border-slate-200'}`} />
+                        <div className={`h-4 w-4 rounded-full border-2 ${paymentMethod === method.id ? 'bg-[#0057FF] border-[#0057FF]' : 'border-slate-200'}`} />
                       </div>
                     ))}
                   </div>
@@ -515,7 +515,7 @@ const Checkout = () => {
                     <input 
                       type="checkbox" 
                       id="terms" 
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#00a2a4] focus:ring-[#00a2a4]" 
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0057FF] focus:ring-[#0057FF]" 
                       onChange={(e) => setTermsAccepted(e.target.checked)}
                     />
                     <label htmlFor="terms" className="text-[10px] font-bold text-slate-400 uppercase tracking-tight leading-relaxed">
@@ -526,7 +526,7 @@ const Checkout = () => {
                   <button 
                     onClick={handlePlaceOrder} 
                     disabled={isProcessing || !paymentMethod || !termsAccepted}
-                    className="mt-4 flex w-full items-center justify-center gap-4 rounded-[2rem] bg-slate-900 py-7 text-sm font-black uppercase tracking-[0.2em] text-white shadow-2xl transition-all hover:bg-[#00a2a4] active:scale-95 disabled:bg-slate-100 disabled:text-slate-300"
+                    className="mt-4 flex w-full items-center justify-center gap-4 rounded-[2rem] bg-slate-900 py-7 text-sm font-black uppercase tracking-[0.2em] text-white shadow-2xl transition-all hover:bg-[#0057FF] active:scale-95 disabled:bg-slate-100 disabled:text-slate-300"
                   >
                     {isProcessing ? <Loader2 className="animate-spin" /> : <ShieldCheck size={28} />}
                     {isProcessing ? 'AUTHORIZING...' : `Place Secure Order — ₹${total}`}
@@ -540,7 +540,7 @@ const Checkout = () => {
           <aside className="w-full lg:w-[400px] shrink-0">
             <div className="sticky top-28 space-y-8">
               <div className="overflow-hidden rounded-[2.5rem] bg-slate-900 p-10 text-white shadow-2xl relative border border-white/5">
-                <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#00a2a4]/10 blur-[80px]" />
+                <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#0057FF]/10 blur-[80px]" />
                 
                 <h3 className="mb-10 text-xs font-black uppercase tracking-[0.2em] text-slate-500 border-b border-white/10 pb-4">Order Assessment</h3>
                 
@@ -564,7 +564,7 @@ const Checkout = () => {
                     <div className="flex flex-col gap-2">
                       <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Net Payable Amount</span>
                       <div className="flex items-baseline justify-between">
-                        <span className="text-5xl font-black text-[#00a2a4] tracking-tighter">₹{total}</span>
+                        <span className="text-5xl font-black text-[#0057FF] tracking-tighter">₹{total}</span>
                         <div className="rounded-lg bg-green-500/10 px-3 py-1.5 text-[9px] font-black text-green-400 uppercase tracking-widest">
                           APPROVED
                         </div>
@@ -574,7 +574,7 @@ const Checkout = () => {
                 </div>
 
                 <div className="mt-8 rounded-2xl bg-white/5 p-5 border border-white/10 flex items-start gap-4">
-                  <div className="h-8 w-8 rounded-xl bg-[#00a2a4]/20 flex items-center justify-center text-[#00a2a4]">
+                  <div className="h-8 w-8 rounded-xl bg-[#0057FF]/20 flex items-center justify-center text-[#0057FF]">
                     <ShieldCheck size={18} />
                   </div>
                   <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">

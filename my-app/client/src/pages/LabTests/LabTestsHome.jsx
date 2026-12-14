@@ -32,7 +32,7 @@ const LabTestsHome = () => {
 
   const categories = [
     { name: 'All', icon: LayoutGrid, color: 'bg-slate-100 text-slate-600' },
-    { name: 'Full Body Checkup', icon: Sparkles, color: 'bg-blue-50 text-[#00a2a4]' },
+    { name: 'Full Body Checkup', icon: Sparkles, color: 'bg-blue-50 text-[#0057FF]' },
     { name: 'Thyroid', icon: Droplet, color: 'bg-amber-50 text-amber-600' },
     { name: 'Diabetes', icon: Activity, color: 'bg-emerald-50 text-emerald-600' },
     { name: 'Heart Health', icon: Heart, color: 'bg-red-50 text-red-600' },
@@ -86,7 +86,7 @@ const LabTestsHome = () => {
         
         {/* Editorial Hero banner */}
         <section className="mb-8 overflow-hidden rounded-[24px] shadow-[0_15px_35px_rgba(0,0,0,0.05)] border border-slate-100 relative">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0,162,164,0.08)_0%,transparent_100%),linear-gradient(135deg,#0a1525_0%,#032d2e_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0, 87, 255,0.08)_0%,transparent_100%),linear-gradient(135deg,#0a1525_0%,#032d2e_100%)]" />
           
           <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-xl">
@@ -110,7 +110,7 @@ const LabTestsHome = () => {
                   placeholder="Search tests (e.g. Thyroid, CBC)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-slate-200/50 pl-10 pr-4 py-2.5 rounded-full text-xs outline-none focus:border-[#00a2a4] transition-all text-slate-800"
+                  className="w-full bg-white border border-slate-200/50 pl-10 pr-4 py-2.5 rounded-full text-xs outline-none focus:border-[#0057FF] transition-all text-slate-800"
                 />
               </div>
               <div className="flex items-center gap-2 mt-3 text-[10px] text-slate-300 font-semibold px-1">
@@ -131,7 +131,7 @@ const LabTestsHome = () => {
             const Icon = item.icon;
             return (
               <div key={idx} className="flex gap-4 p-5 bg-white border border-slate-200/50 rounded-2xl shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-[#00a2a4] shrink-0 border border-slate-100">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-[#0057FF] shrink-0 border border-slate-100">
                   <Icon size={16} />
                 </div>
                 <div>
@@ -156,11 +156,11 @@ const LabTestsHome = () => {
                   onClick={() => setSelectedCategory(cat.name)}
                   className={`flex flex-col items-center justify-center p-5 rounded-2xl text-center border transition-all cursor-pointer ${
                     isActive 
-                      ? 'border-[#00a2a4] bg-white shadow-md shadow-[#00a2a4]/4' 
+                      ? 'border-[#0057FF] bg-white shadow-md shadow-[#0057FF]/4' 
                       : 'border-slate-200/50 bg-white hover:border-slate-400 hover:shadow-xs'
                   }`}
                 >
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3 ${isActive ? 'bg-[#00a2a4]/10 text-[#00a2a4]' : cat.color}`}>
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3 ${isActive ? 'bg-[#0057FF]/10 text-[#0057FF]' : cat.color}`}>
                     <Icon size={15} strokeWidth={2.5} />
                   </div>
                   <span className="text-[11px] font-bold text-slate-700 leading-tight">{cat.name}</span>
@@ -191,7 +191,7 @@ const LabTestsHome = () => {
                 <select 
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent border-none text-slate-800 outline-none cursor-pointer pr-1 font-bold hover:text-[#00a2a4] transition-colors"
+                  className="bg-transparent border-none text-slate-800 outline-none cursor-pointer pr-1 font-bold hover:text-[#0057FF] transition-colors"
                 >
                   <option value="recommended">Recommended</option>
                   <option value="price-low">Price: Low to High</option>
@@ -218,13 +218,13 @@ const LabTestsHome = () => {
                     <motion.div
                       key={test._id}
                       layout
-                      className="group relative flex flex-col justify-between bg-white border border-slate-200/50 rounded-[18px] p-5 shadow-xs transition-all duration-300 hover:border-[#00a2a4] hover:shadow-[0_12px_40px_rgba(0,162,164,0.05)] cursor-pointer"
+                      className="group relative flex flex-col justify-between bg-white border border-slate-200/50 rounded-[18px] p-5 shadow-xs transition-all duration-300 hover:border-[#0057FF] hover:shadow-[0_12px_40px_rgba(0, 87, 255,0.05)] cursor-pointer"
                       onClick={() => navigate(`/lab-tests/${test._id}`)}
                     >
                       <div>
                         {/* Tags */}
                         <div className="flex items-center justify-between mb-3.5">
-                          <span className="text-[9px] font-bold uppercase tracking-widest text-[#00a2a4] bg-[#00a2a4]/5 px-2.5 py-0.5 rounded-full">
+                          <span className="text-[9px] font-bold uppercase tracking-widest text-[#0057FF] bg-[#0057FF]/5 px-2.5 py-0.5 rounded-full">
                             {test.category}
                           </span>
                           <span className="text-[10px] text-slate-400 font-bold flex items-center gap-1">
@@ -233,7 +233,7 @@ const LabTestsHome = () => {
                         </div>
 
                         {/* Title */}
-                        <h3 className="text-sm font-bold text-slate-800 group-hover:text-[#00a2a4] transition-colors leading-snug tracking-tight mb-2">
+                        <h3 className="text-sm font-bold text-slate-800 group-hover:text-[#0057FF] transition-colors leading-snug tracking-tight mb-2">
                           {test.name}
                         </h3>
                         
@@ -261,7 +261,7 @@ const LabTestsHome = () => {
                             )}
                           </div>
                           {hasDiscount && (
-                            <span className="text-[9px] font-black uppercase text-[#00a2a4] tracking-wider mt-0.5">
+                            <span className="text-[9px] font-black uppercase text-[#0057FF] tracking-wider mt-0.5">
                               {discountPercent}% OFF
                             </span>
                           )}

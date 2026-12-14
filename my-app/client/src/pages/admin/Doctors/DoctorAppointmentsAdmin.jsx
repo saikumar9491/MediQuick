@@ -87,7 +87,7 @@ const DoctorAppointmentsAdmin = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/70 shadow-xs">
         <div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Calendar className="text-[#00a2a4]" size={22} />
+            <Calendar className="text-[#0057FF]" size={22} />
             Doctor Appointments Dispatch
           </h1>
           <p className="text-xs text-slate-400 font-medium mt-1">Manage scheduled telemedicine consultations and upload E-Prescriptions</p>
@@ -116,7 +116,7 @@ const DoctorAppointmentsAdmin = () => {
           placeholder="Search by doctor name or patient name..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#00a2a4] shadow-xs"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0057FF] shadow-xs"
         />
       </div>
 
@@ -153,7 +153,7 @@ const DoctorAppointmentsAdmin = () => {
                   <span>•</span>
                   <span>⏰ {apt.scheduledTimeSlot}</span>
                   <span>•</span>
-                  <span className="capitalize text-[#00a2a4] font-bold">{apt.mode} Mode</span>
+                  <span className="capitalize text-[#0057FF] font-bold">{apt.mode} Mode</span>
                 </div>
 
                 {apt.symptomNotes && (
@@ -186,7 +186,7 @@ const DoctorAppointmentsAdmin = () => {
                       setUploadModalApt(apt);
                       setStatusUpdate(apt.status);
                     }}
-                    className="px-4 py-2 rounded-full bg-slate-900 hover:bg-[#00a2a4] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-full bg-slate-900 hover:bg-[#0057FF] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <Upload size={13} />
                     <span>Update / Upload RX</span>
@@ -236,14 +236,14 @@ const DoctorAppointmentsAdmin = () => {
                   type="file"
                   accept="application/pdf,image/*"
                   onChange={(e) => setRxFile(e.target.files[0])}
-                  className="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#00a2a4]/10 file:text-[#00a2a4] hover:file:bg-[#00a2a4]/20 cursor-pointer"
+                  className="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0057FF]/10 file:text-[#0057FF] hover:file:bg-[#0057FF]/20 cursor-pointer"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={updating}
-                className="w-full py-3 bg-slate-900 hover:bg-[#00a2a4] text-white rounded-full font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-slate-900 hover:bg-[#0057FF] text-white rounded-full font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {updating ? <Loader2 size={14} className="animate-spin" /> : <span>Save Consultation Record</span>}
               </button>

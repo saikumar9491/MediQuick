@@ -119,7 +119,7 @@ const RecommendedProducts = ({ cartCategories = [] }) => {
                     className={`w-full py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center justify-center gap-1 ${
                       isOos
                         ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                        : 'bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white'
+                        : 'bg-red-600 text-white hover:bg-red-700'
                     }`}
                   >
                     {isAdding ? (

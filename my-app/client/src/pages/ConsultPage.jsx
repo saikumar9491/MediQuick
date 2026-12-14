@@ -70,7 +70,7 @@ const ConsultPage = () => {
         
         {/* Compact Hero banner */}
         <section className="mb-8 overflow-hidden rounded-[24px] shadow-[0_15px_35px_rgba(0,0,0,0.05)] border border-slate-100 relative">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0,162,164,0.1)_0%,transparent_100%),linear-gradient(135deg,#0c192c_0%,#053638_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0, 87, 255,0.1)_0%,transparent_100%),linear-gradient(135deg,#0c192c_0%,#053638_100%)]" />
           
           <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-xl">
@@ -94,7 +94,7 @@ const ConsultPage = () => {
                   placeholder="Search physician, dermatologist..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-slate-200/50 pl-10 pr-4 py-2.5 rounded-full text-xs outline-none focus:border-[#00a2a4] transition-all text-slate-800"
+                  className="w-full bg-white border border-slate-200/50 pl-10 pr-4 py-2.5 rounded-full text-xs outline-none focus:border-[#0057FF] transition-all text-slate-800"
                 />
               </div>
               <div className="flex items-center gap-2 mt-3 text-[10px] text-slate-300 font-semibold px-1">
@@ -118,12 +118,12 @@ const ConsultPage = () => {
                   onClick={() => setActiveSpecialization(spec.name)}
                   className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer text-left ${
                     isSelected
-                      ? 'bg-[#00a2a4] border-[#00a2a4] text-white shadow-md shadow-[#00a2a4]/20'
-                      : 'bg-white border-slate-200/60 text-slate-700 hover:border-[#00a2a4]/40 hover:bg-[#FAFBFD]'
+                      ? 'bg-[#0057FF] border-[#0057FF] text-white shadow-md shadow-[#0057FF]/20'
+                      : 'bg-white border-slate-200/60 text-slate-700 hover:border-[#0057FF]/40 hover:bg-[#FAFBFD]'
                   }`}
                 >
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                    isSelected ? 'bg-white/20 text-white' : 'bg-[#00a2a4]/10 text-[#00a2a4]'
+                    isSelected ? 'bg-white/20 text-white' : 'bg-[#0057FF]/10 text-[#0057FF]'
                   }`}>
                     <Icon size={18} />
                   </div>
@@ -163,7 +163,7 @@ const ConsultPage = () => {
               {doctors.map(doc => (
                 <div 
                   key={doc._id}
-                  className="bg-white border border-slate-200/60 rounded-[28px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:border-[#00a2a4]/40 transition-all flex flex-col justify-between"
+                  className="bg-white border border-slate-200/60 rounded-[28px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:border-[#0057FF]/40 transition-all flex flex-col justify-between"
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <img 
@@ -173,7 +173,7 @@ const ConsultPage = () => {
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#00a2a4]/10 text-[#00a2a4] text-[9px] font-black uppercase tracking-wider">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#0057FF]/10 text-[#0057FF] text-[9px] font-black uppercase tracking-wider">
                           {doc.specialization}
                         </span>
                         <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-100">
@@ -187,7 +187,7 @@ const ConsultPage = () => {
                       
                       <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
                         <span className="flex items-center gap-1 text-slate-500">
-                          <Award size={13} className="text-[#00a2a4]" />
+                          <Award size={13} className="text-[#0057FF]" />
                           {doc.experienceYears} Yrs Experience
                         </span>
                         <span>•</span>
@@ -210,7 +210,7 @@ const ConsultPage = () => {
 
                     <button
                       onClick={() => navigate(`/consult-doctor/${doc._id}`)}
-                      className="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#00a2a4] text-white text-xs font-bold transition-all cursor-pointer shadow-md active:scale-98 flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#0057FF] text-white text-xs font-bold transition-all cursor-pointer shadow-md active:scale-98 flex items-center gap-1.5"
                     >
                       <span>Book Consultation</span>
                       <ChevronRight size={14} />

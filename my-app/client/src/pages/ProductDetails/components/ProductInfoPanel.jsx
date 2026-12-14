@@ -44,7 +44,7 @@ export const ProductInfoPanel = ({
       {/* Brand & Name */}
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-medium text-teal-600 uppercase tracking-widest">
+          <span className="text-[10px] font-medium text-blue-600 uppercase tracking-widest">
             {medicine.category} {medicine.subCategory && `/ ${medicine.subCategory}`}
           </span>
         </div>
@@ -121,8 +121,8 @@ export const ProductInfoPanel = ({
             Only {medicine.countInStock} left
           </span>
         ) : (
-          <span className="text-xs font-medium text-emerald-600">
-            In stock
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-600 text-white text-xs font-bold shadow-2xs">
+            In Stock
           </span>
         )}
       </div>
@@ -189,7 +189,7 @@ export const ProductInfoPanel = ({
           <div className="flex-grow flex gap-2">
             <button 
               onClick={handleAddToCart}
-              className="flex-grow py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs"
+              className="flex-grow py-3 bg-red-600 hover:bg-red-700 text-white font-medium text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer"
             >
               Add to Cart
             </button>

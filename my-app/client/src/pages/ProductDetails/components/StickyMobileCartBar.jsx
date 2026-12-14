@@ -22,7 +22,7 @@ export const StickyMobileCartBar = ({ medicine, selectedVariant, handleAddToCart
 
       <button
         onClick={handleAddToCart}
-        className="bg-[#0057FF] hover:bg-[#003BB5] text-white text-xs font-black uppercase tracking-wider px-6 py-2.5 rounded-full shadow-sm active:scale-95 transition-transform"
+        className="bg-red-600 hover:bg-red-700 text-white text-xs font-black uppercase tracking-wider px-6 py-2.5 rounded-full shadow-sm active:scale-95 transition-transform"
       >
         Add to cart
       </button>

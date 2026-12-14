@@ -91,10 +91,10 @@ const LabTestsPage = () => {
   ];
 
   const trustPoints = [
-    { title: 'Certified Labs', desc: 'ISO & NABL Accredited Diagnostics', icon: <BadgeCheck className="text-[#00a2a4]" /> },
-    { title: 'Home Sample Collection', desc: 'Free collection from your doorstep', icon: <Truck className="text-[#00a2a4]" /> },
-    { title: 'Fast Reports', desc: 'Digital reports delivered within 24-48h', icon: <Clock className="text-[#00a2a4]" /> },
-    { title: 'Affordable Prices', desc: 'Save up to 70% compared to hospitals', icon: <ShieldCheck className="text-[#00a2a4]" /> }
+    { title: 'Certified Labs', desc: 'ISO & NABL Accredited Diagnostics', icon: <BadgeCheck className="text-[#0057FF]" /> },
+    { title: 'Home Sample Collection', desc: 'Free collection from your doorstep', icon: <Truck className="text-[#0057FF]" /> },
+    { title: 'Fast Reports', desc: 'Digital reports delivered within 24-48h', icon: <Clock className="text-[#0057FF]" /> },
+    { title: 'Affordable Prices', desc: 'Save up to 70% compared to hospitals', icon: <ShieldCheck className="text-[#0057FF]" /> }
   ];
 
   const filteredTests = popularTests.filter(test => {
@@ -114,7 +114,7 @@ const LabTestsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-2xl sm:text-3xl font-black uppercase italic tracking-tight text-slate-800 md:text-5xl"
           >
-            Book Lab Tests & <span className="text-[#00a2a4]">Health Checkups</span>
+            Book Lab Tests & <span className="text-[#0057FF]">Health Checkups</span>
           </motion.h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm font-bold uppercase tracking-widest text-slate-400">
             Certified home sample collection in 60 minutes. Get digital reports within 24 hours.
@@ -122,7 +122,7 @@ const LabTestsPage = () => {
 
           <div className="mx-auto mt-10 max-w-2xl">
             <div className="relative group">
-              <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#00a2a4] transition-colors">
+              <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#0057FF] transition-colors">
                 <Search size={20} />
               </div>
               <input
@@ -130,7 +130,7 @@ const LabTestsPage = () => {
                 placeholder="Search tests like Blood Test, Thyroid, Sugar..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="block w-full rounded-2xl border-none bg-white py-5 pl-14 pr-5 text-sm font-bold shadow-xl shadow-slate-200/50 outline-none ring-1 ring-slate-100 focus:ring-2 focus:ring-[#00a2a4] transition-all"
+                className="block w-full rounded-2xl border-none bg-white py-5 pl-14 pr-5 text-sm font-bold shadow-xl shadow-slate-200/50 outline-none ring-1 ring-slate-100 focus:ring-2 focus:ring-[#0057FF] transition-all"
               />
             </div>
           </div>
@@ -138,7 +138,7 @@ const LabTestsPage = () => {
 
         {/* 7. Offers Section */}
         <section className="mb-8 sm:mb-16">
-          <div className="rounded-2xl sm:rounded-[2rem] bg-gradient-to-r from-[#00a2a4] to-teal-700 p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
+          <div className="rounded-2xl sm:rounded-[2rem] bg-gradient-to-r from-[#0057FF] to-blue-700 p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
             <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
             <div className="absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-black/10 blur-3xl" />
             
@@ -150,11 +150,11 @@ const LabTestsPage = () => {
                 <h2 className="text-3xl font-black uppercase italic tracking-tighter sm:text-4xl">
                   Flat 20% Off on Full Body Checkups
                 </h2>
-                <p className="mt-2 text-sm font-bold text-teal-50 opacity-90 uppercase tracking-widest">
-                  Use Code: <span className="rounded bg-white px-2 py-0.5 text-teal-800">HEALTH20</span>
+                <p className="mt-2 text-sm font-bold text-blue-50 opacity-90 uppercase tracking-widest">
+                  Use Code: <span className="rounded bg-white px-2 py-0.5 text-blue-800">HEALTH20</span>
                 </p>
               </div>
-              <button className="rounded-xl bg-white px-8 py-4 text-xs font-black uppercase tracking-widest text-[#00a2a4] shadow-xl hover:bg-teal-50 transition-colors">
+              <button className="rounded-xl bg-white px-8 py-4 text-xs font-black uppercase tracking-widest text-[#0057FF] shadow-xl hover:bg-blue-50 transition-colors">
                 Redeem Offer
               </button>
             </div>
@@ -164,7 +164,7 @@ const LabTestsPage = () => {
         {/* 2. Categories (Filter Section) */}
         <section className="mb-8 sm:mb-12">
           <div className="flex items-center gap-2 mb-4 sm:mb-6">
-            <Filter size={16} className="text-[#00a2a4]" />
+            <Filter size={16} className="text-[#0057FF]" />
             <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-800">Browse by Category</h3>
           </div>
           <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar-hidden">
@@ -174,8 +174,8 @@ const LabTestsPage = () => {
                 onClick={() => setActiveCategory(cat.name)}
                 className={`flex shrink-0 items-center gap-3 rounded-2xl px-6 py-4 text-xs font-black uppercase tracking-widest transition-all ${
                   activeCategory === cat.name
-                    ? 'bg-[#00a2a4] text-white shadow-xl shadow-teal-100'
-                    : 'bg-white text-slate-500 border border-slate-100 hover:border-[#00a2a4] hover:text-[#00a2a4]'
+                    ? 'bg-[#0057FF] text-white shadow-xl shadow-blue-100'
+                    : 'bg-white text-slate-500 border border-slate-100 hover:border-[#0057FF] hover:text-[#0057FF]'
                 }`}
               >
                 {cat.icon}
@@ -189,7 +189,7 @@ const LabTestsPage = () => {
         <section className="mb-12 sm:mb-20">
           <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 className="text-lg sm:text-xl font-black uppercase italic tracking-tight text-slate-800">
-              Popular <span className="text-[#00a2a4]">Diagnostic Tests</span>
+              Popular <span className="text-[#0057FF]">Diagnostic Tests</span>
             </h2>
             <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
               {filteredTests.length} Tests Available
@@ -201,10 +201,10 @@ const LabTestsPage = () => {
               <motion.div
                 layout
                 key={test.id}
-                className="group relative flex flex-col sm:flex-row md:flex-col overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-slate-50 bg-white shadow-sm transition-all hover:border-[#00a2a4] hover:shadow-2xl hover:shadow-teal-100"
+                className="group relative flex flex-col sm:flex-row md:flex-col overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-slate-50 bg-white shadow-sm transition-all hover:border-[#0057FF] hover:shadow-2xl hover:shadow-blue-100"
               >
                 {/* Image Header */}
-                <div className="h-32 sm:h-48 w-full sm:w-1/3 md:w-full overflow-hidden bg-teal-50 shrink-0">
+                <div className="h-32 sm:h-48 w-full sm:w-1/3 md:w-full overflow-hidden bg-blue-50 shrink-0">
                   <img 
                     src={test.image} 
                     alt={test.name} 
@@ -216,14 +216,14 @@ const LabTestsPage = () => {
                 <div className="flex flex-col p-4 sm:p-6 flex-1">
                   <div className="mb-2 sm:mb-4 flex items-start justify-between">
                     <div className="flex flex-col">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-[#00a2a4]">{test.category}</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-[#0057FF]">{test.category}</span>
                       <span className="mt-1 flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded w-fit">
                         <Clock size={10} /> {test.time}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="mb-1 sm:mb-2 text-sm sm:text-lg font-black uppercase italic tracking-tight text-slate-800 group-hover:text-[#00a2a4] leading-tight">
+                  <h3 className="mb-1 sm:mb-2 text-sm sm:text-lg font-black uppercase italic tracking-tight text-slate-800 group-hover:text-[#0057FF] leading-tight">
                     {test.name}
                   </h3>
                   <p className="mb-3 sm:mb-6 text-[10px] sm:text-[11px] font-bold leading-relaxed text-slate-400 line-clamp-2">
@@ -240,20 +240,20 @@ const LabTestsPage = () => {
                     </div>
                     <div className="ml-auto flex flex-col items-end">
                       <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Parameters</span>
-                      <span className="text-sm font-black text-[#00a2a4]">{test.parameters} Included</span>
+                      <span className="text-sm font-black text-[#0057FF]">{test.parameters} Included</span>
                     </div>
                   </div>
 
                   <div className="mt-auto flex items-center gap-3">
                     <button 
                       onClick={() => navigate(`/lab-test-details/${test.id}`)}
-                      className="flex-1 rounded-xl bg-slate-50 py-3 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-[#00a2a4] hover:text-white transition-all"
+                      className="flex-1 rounded-xl bg-slate-50 py-3 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-[#0057FF] hover:text-white transition-all"
                     >
                       View Details
                     </button>
                     <button 
                       onClick={() => navigate(`/lab-test-details/${test.id}`)}
-                      className="flex-[1.5] rounded-xl bg-slate-900 py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-xl shadow-slate-200 hover:bg-[#00a2a4] hover:shadow-teal-100 transition-all"
+                      className="flex-[1.5] rounded-xl bg-slate-900 py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-xl shadow-slate-200 hover:bg-[#0057FF] hover:shadow-blue-100 transition-all"
                     >
                       Book Now
                     </button>
@@ -268,7 +268,7 @@ const LabTestsPage = () => {
         <section className="mb-12 sm:mb-20 rounded-2xl sm:rounded-[3rem] bg-white p-6 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-100">
           <div className="mb-8 sm:mb-12 text-center">
             <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tight text-slate-800">
-              Why Choose <span className="text-[#00a2a4]">MediQuick?</span>
+              Why Choose <span className="text-[#0057FF]">MediQuick?</span>
             </h2>
             <p className="mt-2 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400">Your health is our top priority</p>
           </div>
@@ -276,7 +276,7 @@ const LabTestsPage = () => {
           <div className="grid grid-cols-2 gap-4 sm:gap-8 md:grid-cols-4">
             {trustPoints.map((point) => (
               <div key={point.title} className="text-center group">
-                <div className="mx-auto mb-3 sm:mb-4 flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-2xl sm:rounded-3xl bg-teal-50 text-[#00a2a4] group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                <div className="mx-auto mb-3 sm:mb-4 flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-2xl sm:rounded-3xl bg-blue-50 text-[#0057FF] group-hover:scale-110 group-hover:rotate-3 transition-transform">
                   {point.icon}
                 </div>
                 <h4 className="mb-1 text-[10px] sm:text-sm font-black uppercase tracking-widest text-slate-800 leading-tight">{point.title}</h4>
@@ -288,15 +288,15 @@ const LabTestsPage = () => {
 
         {/* Support Section */}
         <section className="text-center">
-          <div className="inline-flex items-center gap-4 rounded-3xl bg-[#00a2a4]/5 px-8 py-6 border border-[#00a2a4]/10">
-            <div className="h-12 w-12 flex items-center justify-center rounded-2xl bg-[#00a2a4] text-white shadow-lg">
+          <div className="inline-flex items-center gap-4 rounded-3xl bg-[#0057FF]/5 px-8 py-6 border border-[#0057FF]/10">
+            <div className="h-12 w-12 flex items-center justify-center rounded-2xl bg-[#0057FF] text-white shadow-lg">
               <PhoneCall size={24} />
             </div>
             <div className="text-left">
               <h4 className="text-xs font-black uppercase tracking-widest text-slate-800">Need Help Booking?</h4>
               <p className="text-[10px] font-bold text-slate-400">Call our health experts at +91 800 123 4567</p>
             </div>
-            <ArrowRight className="ml-4 text-[#00a2a4] animate-pulse" />
+            <ArrowRight className="ml-4 text-[#0057FF] animate-pulse" />
           </div>
         </section>
 

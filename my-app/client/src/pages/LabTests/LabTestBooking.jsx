@@ -18,6 +18,7 @@ import { getLabTestDetails, createLabTestBooking } from '../../api/labTests';
 import { createRazorpayOrder, verifyRazorpayPayment } from '../../api/checkout';
 import confetti from 'canvas-confetti';
 import toast from 'react-hot-toast';
+import BrandLoader from '../../components/common/BrandLoader';
 
 const LabTestBooking = () => {
   const { id } = useParams();
@@ -88,7 +89,7 @@ const LabTestBooking = () => {
         particleCount: 120,
         spread: 80,
         origin: { y: 0.55 },
-        colors: ['#00a2a4', '#10b981', '#f59e0b', '#3b82f6']
+        colors: ['#0057FF', '#10b981', '#f59e0b', '#3b82f6']
       });
     }
   }, [successBooking]);
@@ -209,7 +210,7 @@ const LabTestBooking = () => {
             email: user?.email || '',
             contact: patientPhone || user?.phone || ''
           },
-          theme: { color: '#00a2a4' },
+          theme: { color: '#0057FF' },
           modal: {
             ondismiss: () => {
               setBookingLoading(false);
@@ -249,14 +250,7 @@ const LabTestBooking = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#FAFBFD] flex items-center justify-center pt-20">
-        <div className="animate-pulse flex flex-col items-center gap-4">
-          <div className="h-8 w-48 bg-slate-100 rounded" />
-          <div className="h-4 w-32 bg-slate-100 rounded" />
-        </div>
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Lab Booking..." />;
   }
 
   if (successBooking) {
@@ -267,7 +261,7 @@ const LabTestBooking = () => {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1.2 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="absolute w-96 h-96 bg-[#00a2a4]/10 rounded-full blur-3xl -z-10 pointer-events-none" 
+          className="absolute w-96 h-96 bg-[#0057FF]/10 rounded-full blur-3xl -z-10 pointer-events-none" 
         />
 
         <motion.div 
@@ -309,7 +303,7 @@ const LabTestBooking = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#00a2a4] bg-[#00a2a4]/10 px-3 py-1 rounded-full inline-block mb-3">
+            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#0057FF] bg-[#0057FF]/10 px-3 py-1 rounded-full inline-block mb-3">
               Appointment Scheduled
             </span>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight leading-snug mb-1.5" style={{ letterSpacing: '-0.02em' }}>
@@ -386,7 +380,7 @@ const LabTestBooking = () => {
             {/* 1. Schedule Picker */}
             <div className="bg-white border border-slate-200/50 rounded-3xl p-6 shadow-xs">
               <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <CalendarIcon size={14} className="text-[#00a2a4]" /> 1. Select Date & Time
+                <CalendarIcon size={14} className="text-[#0057FF]" /> 1. Select Date & Time
               </h3>
 
               {/* Date selection grid */}
@@ -398,7 +392,7 @@ const LabTestBooking = () => {
                     onClick={() => setSelectedDate(d.value)}
                     className={`py-3 px-2 text-center rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${
                       selectedDate === d.value 
-                        ? 'border-[#00a2a4] bg-[#00a2a4]/5 text-[#00a2a4]' 
+                        ? 'border-[#0057FF] bg-[#0057FF]/5 text-[#0057FF]' 
                         : 'border-slate-200/60 hover:border-slate-400 bg-white text-slate-600'
                     }`}
                   >
@@ -421,7 +415,7 @@ const LabTestBooking = () => {
                         onClick={() => setSelectedSlot(slot)}
                         className={`py-2.5 px-3 text-left rounded-xl border text-[11px] font-semibold transition-all cursor-pointer ${
                           selectedSlot === slot 
-                            ? 'border-[#00a2a4] bg-[#00a2a4]/5 text-[#00a2a4]' 
+                            ? 'border-[#0057FF] bg-[#0057FF]/5 text-[#0057FF]' 
                             : 'border-slate-250/50 hover:border-slate-400 bg-white text-slate-600'
                         }`}
                       >
@@ -436,7 +430,7 @@ const LabTestBooking = () => {
             {/* 2. Patient Details Form */}
             <div className="bg-white border border-slate-200/50 rounded-3xl p-6 shadow-xs">
               <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <User size={14} className="text-[#00a2a4]" /> 2. Patient Details
+                <User size={14} className="text-[#0057FF]" /> 2. Patient Details
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -448,7 +442,7 @@ const LabTestBooking = () => {
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
                     placeholder="Enter full name"
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   />
                 </div>
                 <div>
@@ -459,7 +453,7 @@ const LabTestBooking = () => {
                     value={patientAge}
                     onChange={(e) => setPatientAge(e.target.value)}
                     placeholder="Enter age (e.g. 35)"
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   />
                 </div>
                 <div>
@@ -472,7 +466,7 @@ const LabTestBooking = () => {
                         onClick={() => setPatientGender(gender)}
                         className={`flex-1 py-2 px-3 text-center rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${
                           patientGender === gender 
-                            ? 'border-[#00a2a4] bg-[#00a2a4]/5 text-[#00a2a4]' 
+                            ? 'border-[#0057FF] bg-[#0057FF]/5 text-[#0057FF]' 
                             : 'border-slate-200 bg-white text-slate-500'
                         }`}
                       >
@@ -489,7 +483,7 @@ const LabTestBooking = () => {
                     value={patientPhone}
                     onChange={(e) => setPatientPhone(e.target.value)}
                     placeholder="10-digit mobile"
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   />
                 </div>
               </div>
@@ -498,7 +492,7 @@ const LabTestBooking = () => {
             {/* 3. Collection Address */}
             <div className="bg-white border border-slate-200/50 rounded-3xl p-6 shadow-xs">
               <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <MapPin size={14} className="text-[#00a2a4]" /> 3. Sample Collection Address
+                <MapPin size={14} className="text-[#0057FF]" /> 3. Sample Collection Address
               </h3>
 
               {!isAddingAddress ? (
@@ -509,7 +503,7 @@ const LabTestBooking = () => {
                       onClick={() => setSelectedAddressIndex(idx)}
                       className={`p-4 rounded-2xl border text-left cursor-pointer transition-all ${
                         selectedAddressIndex === idx 
-                          ? 'border-[#00a2a4] bg-[#00a2a4]/4' 
+                          ? 'border-[#0057FF] bg-[#0057FF]/4' 
                           : 'border-slate-100 hover:border-slate-300'
                       }`}
                     >
@@ -523,7 +517,7 @@ const LabTestBooking = () => {
                   <button
                     type="button"
                     onClick={() => setIsAddingAddress(true)}
-                    className="w-full py-2.5 border border-dashed border-slate-200 hover:border-[#00a2a4] hover:text-[#00a2a4] text-slate-400 text-xs font-bold rounded-xl transition-all cursor-pointer"
+                    className="w-full py-2.5 border border-dashed border-slate-200 hover:border-[#0057FF] hover:text-[#0057FF] text-slate-400 text-xs font-bold rounded-xl transition-all cursor-pointer"
                   >
                     + Add New Collection Address
                   </button>
@@ -538,7 +532,7 @@ const LabTestBooking = () => {
                         value={newAddress.streetAddress}
                         onChange={(e) => setNewAddress({...newAddress, streetAddress: e.target.value})}
                         placeholder="House / Flat No., Area"
-                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                       />
                     </div>
                     <div>
@@ -548,7 +542,7 @@ const LabTestBooking = () => {
                         value={newAddress.city}
                         onChange={(e) => setNewAddress({...newAddress, city: e.target.value})}
                         placeholder="City"
-                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                       />
                     </div>
                     <div>
@@ -558,7 +552,7 @@ const LabTestBooking = () => {
                         value={newAddress.state}
                         onChange={(e) => setNewAddress({...newAddress, state: e.target.value})}
                         placeholder="State"
-                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                       />
                     </div>
                     <div>
@@ -568,7 +562,7 @@ const LabTestBooking = () => {
                         value={newAddress.pincode}
                         onChange={(e) => setNewAddress({...newAddress, pincode: e.target.value})}
                         placeholder="6-digit Pincode"
-                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                        className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                       />
                     </div>
                   </div>
@@ -607,7 +601,7 @@ const LabTestBooking = () => {
                     onClick={() => setPaymentMethod('COD')}
                     className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left cursor-pointer transition-all ${
                       paymentMethod === 'COD' 
-                        ? 'border-[#00a2a4] bg-[#00a2a4]/4 text-[#00a2a4]' 
+                        ? 'border-[#0057FF] bg-[#0057FF]/4 text-[#0057FF]' 
                         : 'border-slate-100 hover:border-slate-300 text-slate-600 bg-white'
                     }`}
                   >
@@ -623,7 +617,7 @@ const LabTestBooking = () => {
                     onClick={() => setPaymentMethod('Online')}
                     className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left cursor-pointer transition-all ${
                       paymentMethod === 'Online' 
-                        ? 'border-[#00a2a4] bg-[#00a2a4]/4 text-[#00a2a4]' 
+                        ? 'border-[#0057FF] bg-[#0057FF]/4 text-[#0057FF]' 
                         : 'border-slate-100 hover:border-slate-300 text-slate-600 bg-white'
                     }`}
                   >

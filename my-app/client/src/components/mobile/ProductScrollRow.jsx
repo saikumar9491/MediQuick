@@ -164,17 +164,17 @@ export const MobileProductCard = ({ product }) => {
               </button>
             </div>
           ) : currentQuantity > 0 ? (
-            <div className="flex items-center bg-[#0057FF] rounded-full text-white overflow-hidden shadow-sm h-6">
+            <div className="flex items-center bg-red-600 rounded-full text-white overflow-hidden shadow-sm h-6">
               <button 
                 onClick={handleDecrement}
-                className="w-5 flex items-center justify-center text-xs font-bold active:bg-[#003BB5] h-full"
+                className="w-5 flex items-center justify-center text-xs font-bold active:bg-red-700 h-full"
               >
                 -
               </button>
               <span className="text-[10px] font-black w-4 text-center">{currentQuantity}</span>
               <button 
                 onClick={handleIncrement}
-                className="w-5 flex items-center justify-center text-xs font-bold active:bg-[#003BB5] h-full"
+                className="w-5 flex items-center justify-center text-xs font-bold active:bg-red-700 h-full"
               >
                 +
               </button>
@@ -183,7 +183,7 @@ export const MobileProductCard = ({ product }) => {
             <button
               onClick={handleAddToCart}
               disabled={loading}
-              className="h-6 w-6 rounded-full bg-[#0057FF] active:bg-[#003BB5] hover:scale-105 flex items-center justify-center text-white transition-all shadow-3xs"
+              className="h-6 w-6 rounded-full bg-red-600 active:bg-red-700 hover:scale-105 flex items-center justify-center text-white transition-all shadow-3xs"
               title="Add to Cart"
             >
               {loading ? (
@@ -240,7 +240,7 @@ const ProductScrollRow = ({ title, products = [], seeAllLink }) => {
           {seeAllLink && (
             <Link 
               to={seeAllLink} 
-              className="text-xs font-black text-[#FF6B00] hover:text-[#E55A00] uppercase tracking-wider flex items-center gap-0.5 hover:underline"
+              className="text-xs font-black text-red-600 hover:text-red-700 uppercase tracking-wider flex items-center gap-0.5 hover:underline"
             >
               See All
             </Link>

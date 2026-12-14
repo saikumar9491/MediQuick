@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { API_BASE } from '../utils/apiConfig';
+import BrandLoader from '../components/common/BrandLoader';
 import { 
   Zap, 
   Trash2, 
@@ -245,9 +246,7 @@ const AdminFlashDeals = ({ embedded }) => {
     return embedded ? (
       <div className="p-12 text-center text-xs font-black text-slate-400 uppercase tracking-widest animate-pulse">Loading Flash Deals Panel...</div>
     ) : (
-      <div className="min-h-screen pt-20 flex items-center justify-center bg-[#fdfdfd]">
-        <div className="animate-spin text-4xl text-[#FF6B00]">⚡</div>
-      </div>
+      <BrandLoader fullScreen={false} message="Loading Flash Deals..." />
     );
   }
 

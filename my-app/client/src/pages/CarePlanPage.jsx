@@ -108,7 +108,7 @@ const CarePlanPage = () => {
               particleCount: 150,
               spread: 90,
               origin: { y: 0.5 },
-              colors: ['#00a2a4', '#f59e0b', '#10b981', '#6366f1']
+              colors: ['#0057FF', '#f59e0b', '#10b981', '#6366f1']
             });
             toast.success(`Welcome to ${plan.name}! Benefits are now active.`);
           } catch (err) {
@@ -122,7 +122,7 @@ const CarePlanPage = () => {
           email: user?.email || '',
           contact: user?.phone || ''
         },
-        theme: { color: '#00a2a4' },
+        theme: { color: '#0057FF' },
         modal: {
           ondismiss: () => {
             setSubscribingId(null);
@@ -144,7 +144,7 @@ const CarePlanPage = () => {
       title: "Zero Delivery Fee",
       desc: "Unlimited free deliveries on all medicine & healthcare orders.",
       icon: Truck,
-      color: "from-[#00a2a4] to-cyan-600"
+      color: "from-[#0057FF] to-cyan-600"
     },
     {
       title: "Extra 5% - 10% Savings",
@@ -156,7 +156,7 @@ const CarePlanPage = () => {
       title: "Free Annual Lab Checkup",
       desc: "Includes 1 Free Complete Blood Count (CBC) test with annual tier.",
       icon: Gift,
-      color: "from-emerald-500 to-teal-600"
+      color: "from-emerald-500 to-blue-600"
     },
     {
       title: "Priority Customer Support",
@@ -191,11 +191,11 @@ const CarePlanPage = () => {
         
         {/* Compact Hero Section */}
         <section className="mb-8 overflow-hidden rounded-[24px] shadow-[0_15px_35px_rgba(0,0,0,0.05)] border border-slate-100 relative">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0,162,164,0.12)_0%,transparent_100%),linear-gradient(135deg,#071424_0%,#032c2d_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0, 87, 255,0.12)_0%,transparent_100%),linear-gradient(135deg,#071424_0%,#032c2d_100%)]" />
           
           <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-xl">
-              <span className="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00a2a4]/20 border border-[#00a2a4]/30 text-[9px] font-black uppercase tracking-[0.2em] text-[#00d4d6]">
+              <span className="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0057FF]/20 border border-[#0057FF]/30 text-[9px] font-black uppercase tracking-[0.2em] text-[#00d4d6]">
                 <Crown size={12} className="text-[#00d4d6]" /> Premium Membership
               </span>
 
@@ -235,7 +235,7 @@ const CarePlanPage = () => {
                     const el = document.getElementById('pricing-tiers');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-6 py-3 bg-[#00a2a4] hover:bg-[#008f91] text-white text-xs font-bold rounded-full shadow-lg shadow-[#00a2a4]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="px-6 py-3 bg-[#0057FF] hover:bg-[#008f91] text-white text-xs font-bold rounded-full shadow-lg shadow-[#0057FF]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>Explore Membership Tiers</span>
                   <ArrowRight size={14} />
@@ -248,7 +248,7 @@ const CarePlanPage = () => {
         {/* Real Plan Benefits Section */}
         <section className="mb-12">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a2a4] mb-1">Member Privileges</h2>
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#0057FF] mb-1">Member Privileges</h2>
             <p className="text-xl font-bold text-slate-900 tracking-tight">Real savings on every order</p>
           </div>
 
@@ -267,7 +267,7 @@ const CarePlanPage = () => {
                     <h3 className="text-base font-bold text-slate-900 mb-1.5">{perk.title}</h3>
                     <p className="text-xs text-slate-500 font-normal leading-relaxed">{perk.desc}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-bold text-[#00a2a4]">
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-bold text-[#0057FF]">
                     <CheckCircle2 size={13} /> Enforced at Checkout
                   </div>
                 </div>
@@ -295,7 +295,7 @@ const CarePlanPage = () => {
               <button
                 onClick={() => setIsYearly(true)}
                 className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  isYearly ? 'bg-[#00a2a4] text-white shadow-xs' : 'text-slate-500'
+                  isYearly ? 'bg-[#0057FF] text-white shadow-xs' : 'text-slate-500'
                 }`}
               >
                 <span>Annual Billing</span>
@@ -322,15 +322,15 @@ const CarePlanPage = () => {
 
                 <ul className="space-y-3 text-xs text-slate-600 mb-8">
                   <li className="flex items-center gap-2.5">
-                    <Check size={16} className="text-[#00a2a4]" />
+                    <Check size={16} className="text-[#0057FF]" />
                     <span>Free Delivery on orders over ₹199</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check size={16} className="text-[#00a2a4]" />
+                    <Check size={16} className="text-[#0057FF]" />
                     <span>Extra 5% discount on all medicines</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check size={16} className="text-[#00a2a4]" />
+                    <Check size={16} className="text-[#0057FF]" />
                     <span>Priority customer care & chat support</span>
                   </li>
                 </ul>
@@ -356,16 +356,16 @@ const CarePlanPage = () => {
 
             {/* Annual Card */}
             <div className={`bg-white border rounded-[32px] p-8 transition-all relative flex flex-col justify-between ${
-              isYearly ? 'border-[#00a2a4] ring-2 ring-[#00a2a4]/20 shadow-xl' : 'border-slate-200/60'
+              isYearly ? 'border-[#0057FF] ring-2 ring-[#0057FF]/20 shadow-xl' : 'border-slate-200/60'
             }`}>
-              <div className="absolute -top-3.5 right-6 bg-[#00a2a4] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+              <div className="absolute -top-3.5 right-6 bg-[#0057FF] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
                 Best Value Tier
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#00a2a4]">Annual Tier</span>
-                  <span className="text-[10px] font-bold bg-[#00a2a4]/10 text-[#00a2a4] px-2.5 py-1 rounded-full">12 Months</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#0057FF]">Annual Tier</span>
+                  <span className="text-[10px] font-bold bg-[#0057FF]/10 text-[#0057FF] px-2.5 py-1 rounded-full">12 Months</span>
                 </div>
 
                 <div className="mb-6">
@@ -400,7 +400,7 @@ const CarePlanPage = () => {
                   if (p) handleSubscribe(p);
                 }}
                 disabled={subscribingId !== null || activeSub?.tier === 'annual'}
-                className="w-full py-3.5 rounded-full bg-slate-900 hover:bg-[#00a2a4] text-white text-xs font-bold transition-all cursor-pointer shadow-lg active:scale-98 flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-slate-900 hover:bg-[#0057FF] text-white text-xs font-bold transition-all cursor-pointer shadow-lg active:scale-98 flex items-center justify-center gap-2"
               >
                 {activeSub?.tier === 'annual' ? (
                   <span>Current Active Plan</span>
@@ -425,7 +425,7 @@ const CarePlanPage = () => {
               <p className="text-[11px] text-slate-400">Choose between flexible monthly or discounted annual membership.</p>
             </div>
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-2xl bg-[#00a2a4]/10 text-[#00a2a4] font-bold flex items-center justify-center mx-auto text-sm">2</div>
+              <div className="w-10 h-10 rounded-2xl bg-[#0057FF]/10 text-[#0057FF] font-bold flex items-center justify-center mx-auto text-sm">2</div>
               <h4 className="text-xs font-bold text-slate-800">Instant Benefits at Checkout</h4>
               <p className="text-[11px] text-slate-400">Zero delivery fee and member discounts automatically apply to every cart.</p>
             </div>
@@ -449,7 +449,7 @@ const CarePlanPage = () => {
                   className="w-full p-4 text-left flex items-center justify-between text-xs font-bold text-slate-800 hover:bg-slate-50 cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  <ChevronDown size={16} className={`transition-transform text-slate-400 ${activeFaq === idx ? 'rotate-180 text-[#00a2a4]' : ''}`} />
+                  <ChevronDown size={16} className={`transition-transform text-slate-400 ${activeFaq === idx ? 'rotate-180 text-[#0057FF]' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {activeFaq === idx && (

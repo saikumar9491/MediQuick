@@ -294,7 +294,7 @@ const SubcategoryProductListing = ({
                     <button
                       onClick={() => handleAddToCart(product)}
                       disabled={addingId === product._id}
-                      className="w-full py-1.5 rounded-xl bg-[#0057FF] hover:bg-[#003BB5] text-white text-[10px] font-bold transition-all active:scale-95 shadow-2xs flex items-center justify-center gap-1"
+                      className="w-full py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold transition-all active:scale-95 shadow-2xs flex items-center justify-center gap-1"
                     >
                       {addingId === product._id ? (
                         <Loader2 size={12} className="animate-spin text-white" />

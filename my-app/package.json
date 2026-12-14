@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Dummy package.json to fix Vercel Root Directory issue",
   "scripts": {
+    "dev": "node run-dev.cjs",
     "build": "cd server && npm install"
   },
   "dependencies": {

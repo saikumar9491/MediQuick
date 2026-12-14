@@ -37,7 +37,7 @@ const BannersTable = ({
       case 'all-medicines':
         return <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider">All Medicines</span>;
       case 'ayurveda':
-        return <span className="bg-teal-50 text-teal-700 border border-teal-100 px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider">Ayurveda</span>;
+        return <span className="bg-blue-50 text-blue-700 border border-blue-100 px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider">Ayurveda</span>;
       case 'lab-tests':
         return <span className="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider">Lab Tests</span>;
       default:

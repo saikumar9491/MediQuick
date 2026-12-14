@@ -578,7 +578,7 @@ const HomeHealthMonitors = () => {
                             toast.success(`${product.name.split(' ').slice(0, 3).join(' ')} added to cart`);
                           });
                         }}
-                        className="w-7 h-7 bg-[#2E8B76] hover:bg-[#122E2A] text-white rounded-lg flex items-center justify-center transition-all active:scale-90 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2E8B76]"
+                        className="w-7 h-7 bg-red-600 hover:bg-red-700 text-white rounded-lg flex items-center justify-center transition-all active:scale-90 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                         aria-label={`Quick add ${product.name} to cart`}
                       >
                         <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

@@ -174,7 +174,7 @@ const MyntraFlowerCelebration = ({ onClose }) => {
           {/* Center Check Icon Badge */}
           <div
             ref={centerCheckRef}
-            className="relative z-10 w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 border-4 border-white"
+            className="relative z-10 w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 border-4 border-white"
           >
             <Check size={32} strokeWidth={3} />
           </div>

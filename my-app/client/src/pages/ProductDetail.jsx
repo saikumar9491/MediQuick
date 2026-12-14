@@ -103,7 +103,7 @@ const ProductDetail = ({ medicines = [], user, setUser }) => {
                   addToCart(product);
                   alert(`${product.name} added to cart!`);
                 }}
-                className="flex-1 bg-[#ff9f00] text-white py-3.5 sm:py-4 rounded-md font-bold shadow-md hover:bg-[#f39700] transition-colors flex items-center justify-center gap-2 uppercase text-xs sm:text-sm"
+                className="flex-1 bg-red-600 text-white py-3.5 sm:py-4 rounded-md font-bold shadow-md hover:bg-red-700 transition-colors flex items-center justify-center gap-2 uppercase text-xs sm:text-sm"
               >
                 🛒 Add to Cart
               </button>

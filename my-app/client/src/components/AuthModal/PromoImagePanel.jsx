@@ -9,7 +9,7 @@ const PromoImagePanel = () => {
   ];
 
   return (
-    <div className="relative h-full w-full overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a1628 0%, #003d3e 50%, #00a2a4 100%)' }}>
+    <div className="relative h-full w-full overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a1628 0%, #003d3e 50%, #0057FF 100%)' }}>
       {/* Animated background image */}
       <img
         src="/auth-panel-bg.jpg"
@@ -18,14 +18,14 @@ const PromoImagePanel = () => {
       />
 
       {/* Decorative circles */}
-      <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #00a2a4, transparent)' }} />
-      <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #00a2a4, transparent)' }} />
+      <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #0057FF, transparent)' }} />
+      <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #0057FF, transparent)' }} />
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full opacity-5" style={{ background: 'radial-gradient(circle, white, transparent)' }} />
 
       {/* Floating pill shapes */}
-      <div className="absolute top-16 right-8 w-16 h-7 rounded-full opacity-20 rotate-45" style={{ background: 'linear-gradient(90deg, #00a2a4, #7dd3d4)' }} />
+      <div className="absolute top-16 right-8 w-16 h-7 rounded-full opacity-20 rotate-45" style={{ background: 'linear-gradient(90deg, #0057FF, #7dd3d4)' }} />
       <div className="absolute top-32 right-16 w-10 h-4 rounded-full opacity-15 -rotate-12" style={{ background: 'linear-gradient(90deg, white, #b2e8e8)' }} />
-      <div className="absolute top-48 right-6 w-12 h-5 rounded-full opacity-20 rotate-30" style={{ background: 'linear-gradient(90deg, #00a2a4, white)' }} />
+      <div className="absolute top-48 right-6 w-12 h-5 rounded-full opacity-20 rotate-30" style={{ background: 'linear-gradient(90deg, #0057FF, white)' }} />
 
       {/* Content */}
       <div className="absolute inset-0 flex flex-col justify-between p-8">
@@ -67,7 +67,7 @@ const PromoImagePanel = () => {
           </div>
 
           {/* Bottom promo */}
-          <div className="rounded-2xl p-4" style={{ background: 'linear-gradient(135deg, rgba(0,162,164,0.4), rgba(0,162,164,0.1))', backdropFilter: 'blur(10px)', border: '1px solid rgba(0,212,214,0.3)' }}>
+          <div className="rounded-2xl p-4" style={{ background: 'linear-gradient(135deg, rgba(0, 87, 255,0.4), rgba(0, 87, 255,0.1))', backdropFilter: 'blur(10px)', border: '1px solid rgba(0,212,214,0.3)' }}>
             <p className="text-xs font-black uppercase tracking-widest" style={{ color: '#00d4d6' }}>🎉 New Member Offer</p>
             <p className="text-2xl font-black text-white mt-1">FREE DELIVERY</p>
             <p className="text-xs text-white/60 mt-0.5">On your first 3 orders</p>

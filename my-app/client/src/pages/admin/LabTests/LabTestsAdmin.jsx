@@ -143,7 +143,7 @@ const LabTestsAdmin = () => {
         </div>
         <button
           onClick={handleCreateClick}
-          className="flex items-center gap-1.5 py-2 px-4 rounded-full bg-[#065F60] hover:bg-[#054E4F] text-xs font-bold text-white transition-all shadow-md cursor-pointer self-start"
+          className="flex items-center gap-1.5 py-2 px-4 rounded-full bg-[#0057FF] hover:bg-[#054E4F] text-xs font-bold text-white transition-all shadow-md cursor-pointer self-start"
         >
           <Plus size={14} />
           <span>Add Test Package</span>
@@ -167,7 +167,7 @@ const LabTestsAdmin = () => {
       {/* Catalog Table */}
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="animate-spin text-[#00a2a4] w-8 h-8" />
+          <Loader2 className="animate-spin text-[#0057FF] w-8 h-8" />
         </div>
       ) : filteredTests.length > 0 ? (
         <div className="bg-white border border-slate-200/50 rounded-2xl overflow-hidden shadow-xs">
@@ -264,7 +264,7 @@ const LabTestsAdmin = () => {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                 />
               </div>
 
@@ -274,7 +274,7 @@ const LabTestsAdmin = () => {
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
-                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                 />
               </div>
 
@@ -284,7 +284,7 @@ const LabTestsAdmin = () => {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({...formData, category: e.target.value})}
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   >
                     {categories.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
@@ -294,7 +294,7 @@ const LabTestsAdmin = () => {
                   <select
                     value={formData.sampleType}
                     onChange={(e) => setFormData({...formData, sampleType: e.target.value})}
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   >
                     {sampleTypes.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
@@ -309,7 +309,7 @@ const LabTestsAdmin = () => {
                     required
                     value={formData.price}
                     onChange={(e) => setFormData({...formData, price: e.target.value})}
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   />
                 </div>
                 <div>
@@ -318,7 +318,7 @@ const LabTestsAdmin = () => {
                     type="number"
                     value={formData.discountedPrice}
                     onChange={(e) => setFormData({...formData, discountedPrice: e.target.value})}
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   />
                 </div>
                 <div>
@@ -327,7 +327,7 @@ const LabTestsAdmin = () => {
                     type="number"
                     value={formData.turnaroundHours}
                     onChange={(e) => setFormData({...formData, turnaroundHours: e.target.value})}
-                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                    className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                   />
                 </div>
               </div>
@@ -339,7 +339,7 @@ const LabTestsAdmin = () => {
                   placeholder="e.g. Fasting required for 8-10 hours"
                   value={formData.prepInstructions}
                   onChange={(e) => setFormData({...formData, prepInstructions: e.target.value})}
-                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                 />
               </div>
 
@@ -350,7 +350,7 @@ const LabTestsAdmin = () => {
                   placeholder="e.g. Hemoglobin, WBC, RBC, Platelets"
                   value={formData.parameters}
                   onChange={(e) => setFormData({...formData, parameters: e.target.value})}
-                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                 />
               </div>
 

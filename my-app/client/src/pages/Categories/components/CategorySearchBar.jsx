@@ -10,7 +10,7 @@ const CategorySearchBar = ({ searchQuery, setSearchQuery }) => {
         placeholder="Search category or subcategory name..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full bg-white border border-slate-200/80 pl-11 pr-10 py-3 rounded-full text-xs font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#00a2a4] transition-all shadow-xs"
+        className="w-full bg-white border border-slate-200/80 pl-11 pr-10 py-3 rounded-full text-xs font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#0057FF] transition-all shadow-xs"
       />
       {searchQuery && (
         <button 

@@ -69,9 +69,11 @@ import LabBookingsAdmin from './pages/admin/LabTests/LabBookingsAdmin';
 import DoctorsAdmin from './pages/admin/Doctors/DoctorsAdmin';
 import DoctorAppointmentsAdmin from './pages/admin/Doctors/DoctorAppointmentsAdmin';
 import PageManagementAdmin from './pages/admin/PageManagement/PageManagementAdmin';
+import AITrainingAdmin from './pages/admin/AITraining/AITrainingAdmin';
 
 // Global Components
-import WhatsAppSupport from './components/common/WhatsAppSupport';
+import AIChatbot from './components/common/AIChatbot';
+import BrandLoader from './components/common/BrandLoader';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ErrorBoundary from './components/common/ErrorBoundary';
@@ -93,15 +95,8 @@ const AdminRoute = () => {
 };
 
 // Reusable Loading Component for Routes
-const LoadingScreen = ({ message, icon }) => (
-  <div className="min-h-screen flex items-center justify-center bg-white px-4">
-    <div className="flex flex-col items-center text-center">
-      <div className="animate-spin text-4xl sm:text-5xl">{icon}</div>
-      <p className="mt-4 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-gray-400">
-        {message}
-      </p>
-    </div>
-  </div>
+const LoadingScreen = ({ message }) => (
+  <BrandLoader message={message} />
 );
 
 const GoogleOneTapPrompt = () => {
@@ -152,14 +147,14 @@ function AppLayout({ medicines, featured, loading }) {
 
   // 🛡️ Added /verify-otp to hidden routes to maintain focus
   const hideNavbarRoutes = ['/verify-otp', '/reset-password', '/admin'];
-  const hideWhatsAppRoutes = ['/admin', '/verify-otp', '/reset-password'];
+  const hideChatRoutes = ['/admin', '/verify-otp', '/reset-password'];
   const hideFooterRoutes = ['/admin', '/verify-otp', '/reset-password'];
 
   const shouldHideNavbar =
     hideNavbarRoutes.some(r => location.pathname.startsWith(r)) ||
     location.pathname === '/admin' ||
     location.pathname.startsWith('/admin');
-  const shouldHideWhatsApp = hideWhatsAppRoutes.some(r => location.pathname.startsWith(r));
+  const shouldHideChat = hideChatRoutes.some(r => location.pathname.startsWith(r));
   const shouldHideFooter = 
     hideFooterRoutes.some(r => location.pathname.startsWith(r)) || 
     location.pathname.startsWith('/admin') || 
@@ -250,6 +245,7 @@ function AppLayout({ medicines, featured, loading }) {
                 <Route path="search-discovery" element={<SearchDiscovery />} />
                 <Route path="reviews" element={<Reviews />} />
                 <Route path="messages" element={<Messages />} />
+                <Route path="ai-training" element={<AITrainingAdmin />} />
                 <Route path="returns" element={<ReturnsRefunds />} />
 
                 {/* Marketing & Growth */}
@@ -280,6 +276,7 @@ function AppLayout({ medicines, featured, loading }) {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
+        {!shouldHideChat && <AIChatbot isMobile />}
       </>
     );
   }
@@ -393,6 +390,7 @@ function AppLayout({ medicines, featured, loading }) {
               <Route path="analytics" element={<AdminPlaceholder pageName="Analytics" />} />
               <Route path="settings" element={<AdminPlaceholder pageName="Settings" />} />
               <Route path="trending" element={<AdminTrendingProducts />} />
+              <Route path="ai-training" element={<AITrainingAdmin />} />
             </Route>
 
             <Route path="/admin-banners" element={<AdminBanners />} />
@@ -404,13 +402,12 @@ function AppLayout({ medicines, featured, loading }) {
       </main>
 
       {!shouldHideFooter && <Footer />}
-      {!shouldHideWhatsApp && <WhatsAppSupport />}
+      {!shouldHideChat && <AIChatbot />}
     </>
   );
 }
 
 function App() {
-  const { loading: authLoading } = useAuth();
   const [medicines, setMedicines] = useState(() => {
     try {
       const cached = localStorage.getItem('mq_medicines');

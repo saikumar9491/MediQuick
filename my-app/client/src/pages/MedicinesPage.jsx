@@ -517,7 +517,7 @@ const MedicinesPage = () => {
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => { setInStockOnly(e.target.checked); setPage(1); }}
-                  className="w-4 h-4 rounded text-[#0057FF] focus:ring-[#0057FF]"
+                  className="w-4 h-4 rounded accent-green-600 text-green-600 focus:ring-green-600"
                 />
               </label>
             </div>
@@ -771,7 +771,7 @@ const MedicinesPage = () => {
                       type="checkbox"
                       checked={inStockOnly}
                       onChange={() => { setInStockOnly(!inStockOnly); setPage(1); }}
-                      className="w-4 h-4 rounded text-[#0057FF] focus:ring-[#0057FF]"
+                      className="w-4 h-4 rounded accent-green-600 text-green-600 focus:ring-green-600"
                     />
                   </label>
                 </div>

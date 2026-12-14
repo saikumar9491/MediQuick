@@ -27,7 +27,7 @@ const BottomNav = () => {
             key={item.path}
             to={item.path}
             className={`flex flex-col items-center justify-center flex-1 gap-1 ${
-              isActive ? 'text-[#00a2a4]' : 'text-slate-500 hover:text-slate-700'
+              isActive ? 'text-[#0057FF]' : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             <Icon size={24} strokeWidth={isActive ? 2.5 : 2} className="mb-0.5" />

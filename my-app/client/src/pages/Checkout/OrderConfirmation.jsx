@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { API_BASE } from '../../utils/apiConfig';
 import confetti from 'canvas-confetti';
 import toast from 'react-hot-toast';
+import BrandLoader from '../../components/common/BrandLoader';
 
 const OrderConfirmation = () => {
   const { orderId } = useParams();
@@ -64,11 +65,7 @@ const OrderConfirmation = () => {
   }, [loading]); // Run when loading completes
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Confirming Your Order..." />;
   }
 
   const steps = [
@@ -115,7 +112,7 @@ const OrderConfirmation = () => {
                   toast.success('Order ID copied!');
                 }}
                 title="Copy Order ID"
-                className="hover:text-[#00a2a4] text-slate-400 ml-1 cursor-pointer"
+                className="hover:text-[#0057FF] text-slate-400 ml-1 cursor-pointer"
               >
                 <Copy size={12} />
               </button>
@@ -216,11 +213,11 @@ const OrderConfirmation = () => {
             onClick={() => navigate('/my-orders')}
             className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-xs sm:text-sm font-black uppercase tracking-wider text-slate-800 hover:bg-slate-50 shadow-xs transition-all active:scale-95 cursor-pointer"
           >
-            <Package size={16} className="text-[#00a2a4]" /> Track Order
+            <Package size={16} className="text-[#0057FF]" /> Track Order
           </button>
           <button
             onClick={() => navigate('/medicines')}
-            className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-black uppercase tracking-wider hover:bg-[#00a2a4] shadow-md transition-all active:scale-95 cursor-pointer"
+            className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-black uppercase tracking-wider hover:bg-[#0057FF] shadow-md transition-all active:scale-95 cursor-pointer"
           >
             <ShoppingBag size={16} /> Continue Shopping
           </button>

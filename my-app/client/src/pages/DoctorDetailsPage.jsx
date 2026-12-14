@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import BrandLoader from '../components/common/BrandLoader';
 import { 
   ChevronLeft, 
   Star, 
@@ -80,7 +81,7 @@ const DoctorDetailsPage = () => {
         particleCount: 120,
         spread: 80,
         origin: { y: 0.55 },
-        colors: ['#00a2a4', '#10b981', '#f59e0b', '#3b82f6']
+        colors: ['#0057FF', '#10b981', '#f59e0b', '#3b82f6']
       });
     }
   }, [successAppointment]);
@@ -188,7 +189,7 @@ const DoctorDetailsPage = () => {
             email: user?.email || '',
             contact: user?.phone || ''
           },
-          theme: { color: '#00a2a4' },
+          theme: { color: '#0057FF' },
           modal: {
             ondismiss: () => {
               setBookingLoading(false);
@@ -229,14 +230,7 @@ const DoctorDetailsPage = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#FAFBFD] flex items-center justify-center pt-20">
-        <div className="animate-pulse flex flex-col items-center gap-4">
-          <div className="h-8 w-48 bg-slate-100 rounded" />
-          <div className="h-4 w-32 bg-slate-100 rounded" />
-        </div>
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Doctor Profile..." />;
   }
 
   if (successAppointment) {
@@ -246,7 +240,7 @@ const DoctorDetailsPage = () => {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1.2 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="absolute w-96 h-96 bg-[#00a2a4]/10 rounded-full blur-3xl -z-10 pointer-events-none" 
+          className="absolute w-96 h-96 bg-[#0057FF]/10 rounded-full blur-3xl -z-10 pointer-events-none" 
         />
 
         <motion.div 
@@ -285,7 +279,7 @@ const DoctorDetailsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#00a2a4] bg-[#00a2a4]/10 px-3 py-1 rounded-full inline-block mb-3">
+            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#0057FF] bg-[#0057FF]/10 px-3 py-1 rounded-full inline-block mb-3">
               Consultation Scheduled
             </span>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight leading-snug mb-1.5" style={{ letterSpacing: '-0.02em' }}>
@@ -320,7 +314,7 @@ const DoctorDetailsPage = () => {
             </div>
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-400 font-semibold">Mode</span>
-              <span className="text-[#00a2a4] font-bold capitalize">{successAppointment.mode} Consultation</span>
+              <span className="text-[#0057FF] font-bold capitalize">{successAppointment.mode} Consultation</span>
             </div>
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-400 font-semibold">Payment Status</span>
@@ -365,7 +359,7 @@ const DoctorDetailsPage = () => {
           />
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="px-3 py-1 rounded-full bg-[#00a2a4]/10 text-[#00a2a4] text-[10px] font-black uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-[#0057FF]/10 text-[#0057FF] text-[10px] font-black uppercase tracking-wider">
                 {doctor.specialization}
               </span>
               <span className="flex items-center gap-1 text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-100">
@@ -379,7 +373,7 @@ const DoctorDetailsPage = () => {
 
             <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
               <span className="flex items-center gap-1 text-slate-600">
-                <Award size={14} className="text-[#00a2a4]" />
+                <Award size={14} className="text-[#0057FF]" />
                 {doctor.experienceYears} Years Experience
               </span>
               <span>•</span>
@@ -411,7 +405,7 @@ const DoctorDetailsPage = () => {
                     onClick={() => setSelectedMode(m.id)}
                     className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all cursor-pointer text-center ${
                       isSelected
-                        ? 'bg-[#00a2a4]/10 border-[#00a2a4] text-[#00a2a4] font-bold shadow-xs'
+                        ? 'bg-[#0057FF]/10 border-[#0057FF] text-[#0057FF] font-bold shadow-xs'
                         : 'bg-slate-50/50 border-slate-200/60 text-slate-600 hover:bg-slate-100/50'
                     }`}
                   >
@@ -463,8 +457,8 @@ const DoctorDetailsPage = () => {
                     onClick={() => setSelectedSlot(slot)}
                     className={`py-3 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                       isSelected
-                        ? 'bg-[#00a2a4] text-white border-[#00a2a4] shadow-xs'
-                        : 'bg-white border-slate-200/80 text-slate-700 hover:border-[#00a2a4]/40 hover:bg-slate-50'
+                        ? 'bg-[#0057FF] text-white border-[#0057FF] shadow-xs'
+                        : 'bg-white border-slate-200/80 text-slate-700 hover:border-[#0057FF]/40 hover:bg-slate-50'
                     }`}
                   >
                     <Clock size={13} />
@@ -489,7 +483,7 @@ const DoctorDetailsPage = () => {
                   placeholder="Patient Full Name"
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#00a2a4]"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0057FF]"
                 />
               </div>
 
@@ -504,7 +498,7 @@ const DoctorDetailsPage = () => {
                     placeholder="Age"
                     value={patientAge}
                     onChange={(e) => setPatientAge(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#00a2a4]"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0057FF]"
                   />
                 </div>
 
@@ -513,7 +507,7 @@ const DoctorDetailsPage = () => {
                   <select
                     value={patientGender}
                     onChange={(e) => setPatientGender(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#00a2a4]"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0057FF]"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -530,7 +524,7 @@ const DoctorDetailsPage = () => {
                 placeholder="Describe symptoms, duration, or any current medications..."
                 value={symptomNotes}
                 onChange={(e) => setSymptomNotes(e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#00a2a4]"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0057FF]"
               />
             </div>
           </div>
@@ -541,7 +535,7 @@ const DoctorDetailsPage = () => {
 
             <div className="space-y-3 mb-6">
               <label className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
-                paymentMethod === 'Online' ? 'bg-[#00a2a4]/5 border-[#00a2a4]' : 'bg-slate-50/50 border-slate-200/60'
+                paymentMethod === 'Online' ? 'bg-[#0057FF]/5 border-[#0057FF]' : 'bg-slate-50/50 border-slate-200/60'
               }`}>
                 <div className="flex items-center gap-3">
                   <input
@@ -549,9 +543,9 @@ const DoctorDetailsPage = () => {
                     name="payment"
                     checked={paymentMethod === 'Online'}
                     onChange={() => setPaymentMethod('Online')}
-                    className="w-4 h-4 text-[#00a2a4]"
+                    className="w-4 h-4 text-[#0057FF]"
                   />
-                  <CreditCard size={18} className="text-[#00a2a4]" />
+                  <CreditCard size={18} className="text-[#0057FF]" />
                   <div>
                     <span className="text-xs font-bold text-slate-800 block">Pay Online via Razorpay</span>
                     <span className="text-[10px] text-slate-400">UPI, Cards, Net Banking</span>
@@ -563,7 +557,7 @@ const DoctorDetailsPage = () => {
               </label>
 
               <label className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
-                paymentMethod === 'COD' ? 'bg-[#00a2a4]/5 border-[#00a2a4]' : 'bg-slate-50/50 border-slate-200/60'
+                paymentMethod === 'COD' ? 'bg-[#0057FF]/5 border-[#0057FF]' : 'bg-slate-50/50 border-slate-200/60'
               }`}>
                 <div className="flex items-center gap-3">
                   <input
@@ -571,7 +565,7 @@ const DoctorDetailsPage = () => {
                     name="payment"
                     checked={paymentMethod === 'COD'}
                     onChange={() => setPaymentMethod('COD')}
-                    className="w-4 h-4 text-[#00a2a4]"
+                    className="w-4 h-4 text-[#0057FF]"
                   />
                   <Building size={18} className="text-slate-600" />
                   <div>

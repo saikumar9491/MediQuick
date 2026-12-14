@@ -113,7 +113,7 @@ const DoctorsAdmin = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/70 shadow-xs">
         <div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Stethoscope className="text-[#00a2a4]" size={22} />
+            <Stethoscope className="text-[#0057FF]" size={22} />
             Doctor Practitioners Catalog
           </h1>
           <p className="text-xs text-slate-400 font-medium mt-1">Manage verified telemedicine doctors, qualifications, and consultation fees</p>
@@ -121,7 +121,7 @@ const DoctorsAdmin = () => {
 
         <button
           onClick={() => setShowModal(true)}
-          className="px-5 py-2.5 bg-slate-900 hover:bg-[#00a2a4] text-white text-xs font-bold rounded-full transition-all cursor-pointer shadow-md flex items-center gap-2 self-start sm:self-auto"
+          className="px-5 py-2.5 bg-slate-900 hover:bg-[#0057FF] text-white text-xs font-bold rounded-full transition-all cursor-pointer shadow-md flex items-center gap-2 self-start sm:self-auto"
         >
           <UserPlus size={16} />
           <span>Add New Doctor</span>
@@ -136,7 +136,7 @@ const DoctorsAdmin = () => {
           placeholder="Search by name, specialization or qualifications..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#00a2a4] shadow-xs"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0057FF] shadow-xs"
         />
       </div>
 
@@ -159,7 +159,7 @@ const DoctorsAdmin = () => {
                     className="w-20 h-20 rounded-2xl object-cover border border-slate-100 bg-slate-50 flex-shrink-0"
                   />
                   <div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#00a2a4]/10 text-[#00a2a4] text-[9px] font-black uppercase tracking-wider inline-block mb-1">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#0057FF]/10 text-[#0057FF] text-[9px] font-black uppercase tracking-wider inline-block mb-1">
                       {doc.specialization}
                     </span>
                     <h3 className="text-sm font-bold text-slate-900">{doc.name}</h3>
@@ -316,7 +316,7 @@ const DoctorsAdmin = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 bg-slate-900 hover:bg-[#00a2a4] text-white rounded-full font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-slate-900 hover:bg-[#0057FF] text-white rounded-full font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {submitting ? <Loader2 size={14} className="animate-spin" /> : <span>Save Doctor Profile</span>}
               </button>

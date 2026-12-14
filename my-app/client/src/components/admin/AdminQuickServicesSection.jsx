@@ -45,7 +45,7 @@ const AdminQuickServicesSection = () => {
         </div>
         <button
           onClick={() => setShowAdd(true)}
-          className="flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3.5 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-teal-600/20 transition-all hover:bg-teal-700 active:scale-95"
+          className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 active:scale-95"
         >
           <Plus className="h-4 w-4" /> Add Service
         </button>
@@ -69,7 +69,7 @@ const AdminQuickServicesSection = () => {
               </button>
             </div>
 
-            <div className="text-4xl mb-4 bg-teal-50 h-14 w-14 rounded-2xl flex items-center justify-center">
+            <div className="text-4xl mb-4 bg-blue-50 h-14 w-14 rounded-2xl flex items-center justify-center">
               {service.icon}
             </div>
 
@@ -82,7 +82,7 @@ const AdminQuickServicesSection = () => {
             </p>
 
             <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-50">
-              <span className="text-lg font-black text-teal-600">
+              <span className="text-lg font-black text-blue-600">
                 ₹{service.price}
               </span>
               <button
@@ -120,7 +120,7 @@ const AdminQuickServicesSection = () => {
                   required
                   value={newService.name}
                   onChange={(e) => setNewService({ ...newService, name: e.target.value })}
-                  className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500"
+                  className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-blue-500"
                   placeholder="e.g. Physiotherapy"
                 />
               </div>
@@ -130,7 +130,7 @@ const AdminQuickServicesSection = () => {
                 <textarea
                   value={newService.description}
                   onChange={(e) => setNewService({ ...newService, description: e.target.value })}
-                  className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500 h-20 resize-none"
+                  className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-blue-500 h-20 resize-none"
                   placeholder="Short service overview..."
                 />
               </div>
@@ -143,7 +143,7 @@ const AdminQuickServicesSection = () => {
                     required
                     value={newService.price}
                     onChange={(e) => setNewService({ ...newService, price: e.target.value })}
-                    className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500"
+                    className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-blue-500"
                     placeholder="299"
                   />
                 </div>
@@ -153,7 +153,7 @@ const AdminQuickServicesSection = () => {
                     type="text"
                     value={newService.icon}
                     onChange={(e) => setNewService({ ...newService, icon: e.target.value })}
-                    className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500 text-center"
+                    className="w-full mt-1 p-3 border border-gray-200 rounded-xl font-bold text-sm outline-none focus:border-blue-500 text-center"
                     placeholder="⚡"
                   />
                 </div>
@@ -170,7 +170,7 @@ const AdminQuickServicesSection = () => {
               </button>
               <button
                 type="submit"
-                className="flex-1 rounded-xl bg-teal-600 py-3 text-xs font-black uppercase tracking-widest text-white hover:bg-teal-700 shadow-md shadow-teal-600/20"
+                className="flex-1 rounded-xl bg-blue-600 py-3 text-xs font-black uppercase tracking-widest text-white hover:bg-blue-700 shadow-md shadow-blue-600/20"
               >
                 Save Service
               </button>

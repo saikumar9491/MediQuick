@@ -137,7 +137,7 @@ const FlyoutCategoryLink = ({ category, isFirst, isLast }) => {
               <button
                 type="button"
                 onClick={() => handleNavigation(mainCategoryUrl)}
-                className="w-full mt-2 rounded-xl border-2 border-slate-950 text-slate-950 hover:bg-slate-950 hover:text-white px-4 py-2 text-xs font-extrabold transition-all text-center flex items-center justify-center gap-1 active:scale-95 shadow-2xs"
+                className="w-full mt-2 rounded-xl border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white px-4 py-2 text-xs font-extrabold transition-all text-center flex items-center justify-center gap-1 active:scale-95 shadow-2xs"
               >
                 <span>View All Products</span>
                 <ArrowRight size={12} />

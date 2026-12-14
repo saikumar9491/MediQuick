@@ -40,12 +40,12 @@ const cardGradients = [
     hover: 'hover:shadow-violet-200'
   },
   {
-    bg: 'from-teal-500 via-[#00a2a4] to-emerald-600',
-    light: 'from-teal-50 to-emerald-50',
-    accent: '#00a2a4',
+    bg: 'from-blue-500 via-[#0057FF] to-emerald-600',
+    light: 'from-blue-50 to-emerald-50',
+    accent: '#0057FF',
     badge: 'bg-white/20 text-white',
     iconBg: 'bg-white/20',
-    hover: 'hover:shadow-teal-200'
+    hover: 'hover:shadow-blue-200'
   },
   {
     bg: 'from-rose-500 via-pink-600 to-red-500',
@@ -72,7 +72,7 @@ const cardGradients = [
     hover: 'hover:shadow-blue-200'
   },
   {
-    bg: 'from-green-500 via-emerald-500 to-teal-500',
+    bg: 'from-green-500 via-emerald-500 to-blue-500',
     light: 'from-green-50 to-emerald-50',
     accent: '#10b981',
     badge: 'bg-white/20 text-white',
@@ -184,7 +184,7 @@ const CategoryCard = ({ category, index }) => {
                 <button
                   key={i}
                   onClick={(e) => handleSubClick(e, subName)}
-                  className="px-2 py-0.5 rounded-lg text-[9px] sm:text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-100/80 hover:border-[#00a2a4]/30 hover:text-[#00a2a4] hover:bg-[#00a2a4]/5 transition-all cursor-pointer truncate max-w-[110px]"
+                  className="px-2 py-0.5 rounded-lg text-[9px] sm:text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-100/80 hover:border-[#0057FF]/30 hover:text-[#0057FF] hover:bg-[#0057FF]/5 transition-all cursor-pointer truncate max-w-[110px]"
                 >
                   {subName}
                 </button>
@@ -203,10 +203,10 @@ const CategoryCard = ({ category, index }) => {
           <div>
             <button
               onClick={() => setExpanded(!expanded)}
-              className="flex items-center justify-between w-full text-left text-[9px] sm:text-[11px] font-bold text-slate-400 hover:text-[#00a2a4] transition-colors cursor-pointer py-0.5"
+              className="flex items-center justify-between w-full text-left text-[9px] sm:text-[11px] font-bold text-slate-400 hover:text-[#0057FF] transition-colors cursor-pointer py-0.5"
             >
               <span>{expanded ? 'Hide options' : `All ${subOptions.length} subcats`}</span>
-              <ChevronDown size={12} className={`transition-transform duration-300 ${expanded ? 'rotate-180 text-[#00a2a4]' : ''}`} />
+              <ChevronDown size={12} className={`transition-transform duration-300 ${expanded ? 'rotate-180 text-[#0057FF]' : ''}`} />
             </button>
 
             {expanded && (
@@ -218,7 +218,7 @@ const CategoryCard = ({ category, index }) => {
                     <button
                       key={i}
                       onClick={(e) => handleSubClick(e, subName)}
-                      className="w-full text-left px-2 py-1.5 rounded-lg text-[11px] font-medium text-slate-650 hover:bg-slate-50 hover:text-[#00a2a4] flex items-center justify-between transition-all cursor-pointer"
+                      className="w-full text-left px-2 py-1.5 rounded-lg text-[11px] font-medium text-slate-650 hover:bg-slate-50 hover:text-[#0057FF] flex items-center justify-between transition-all cursor-pointer"
                     >
                       <span className="truncate">{subName}</span>
                       {subCount > 0 && (

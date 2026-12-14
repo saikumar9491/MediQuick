@@ -9,7 +9,7 @@ const AdminPlaceholder = () => {
   return (
     <div className="space-y-6 h-full flex flex-col">
       <div className="flex items-center gap-3">
-        <div className="p-3 bg-teal-100 text-teal-600 rounded-xl">
+        <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
           <Layers className="h-6 w-6" />
         </div>
         <div>

@@ -140,7 +140,7 @@ const DesktopFlashDealsSection = ({ medicines = [] }) => {
 
             <button 
               onClick={() => navigate('/medicines?isFlashDeal=true')} 
-              className="flex items-center gap-1 text-[#0057FF] hover:text-blue-700 font-bold text-xs md:text-sm transition-colors uppercase tracking-wider ml-1 cursor-pointer"
+              className="flex items-center gap-1 text-red-600 hover:text-red-700 font-bold text-xs md:text-sm transition-colors uppercase tracking-wider ml-1 cursor-pointer"
             >
               See all <ChevronRight size={16} />
             </button>

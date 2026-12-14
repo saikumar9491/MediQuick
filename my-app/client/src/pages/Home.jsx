@@ -196,14 +196,14 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
           <div className="relative h-[160px] overflow-hidden rounded-2xl bg-slate-900 sm:h-[320px] group">
             <AnimatePresence mode="wait">
               <motion.div 
-                key={currentBanner}
+                key={`slide-${currentBanner}-${displayBanners[currentBanner]?._id || 'default'}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.8 }}
-                className={`relative flex min-h-[300px] w-full items-center overflow-hidden rounded-2xl shadow-2xl sm:min-h-[420px] ${
+                transition={{ duration: 0.6 }}
+                className={`relative flex h-full w-full items-center overflow-hidden rounded-2xl shadow-2xl ${
                   (displayBanners[currentBanner]?.bgColor || displayBanners[currentBanner]?.bg || '').includes('from-') 
-                    ? (displayBanners[currentBanner]?.bgColor || displayBanners[currentBanner]?.bg)
+                    ? `bg-gradient-to-r ${displayBanners[currentBanner]?.bgColor || displayBanners[currentBanner]?.bg}`
                     : 'bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900'
                 }`}
                 style={
@@ -217,13 +217,12 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
                 {(displayBanners[currentBanner]?.imageUrl || displayBanners[currentBanner]?.image || displayBanners[currentBanner]?.mobileImageUrl) && (
                   <div className="absolute right-0 h-full w-[75%] overflow-hidden lg:w-[65%]">
                     <motion.img 
-                      key={currentBanner + (displayBanners[currentBanner]?._id || 'img')}
                       initial={{ x: 100, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
                       src={displayBanners[currentBanner]?.imageUrl || displayBanners[currentBanner]?.image || displayBanners[currentBanner]?.mobileImageUrl} 
                       loading="eager"
-                      fetchpriority="high"
+                      fetchPriority="high"
                       decoding="async"
                       className="h-full w-full object-cover rounded-l-[150px] sm:rounded-l-[350px] border-l-4 sm:border-l-8 border-white/20 shadow-[-20px_0_40px_rgba(0,0,0,0.3)]" 
                       alt={displayBanners[currentBanner]?.altText || "Promotional Banner"} 
@@ -239,34 +238,31 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
                     </span>
                   )}
                   <motion.h1 
-                    key={currentBanner + (displayBanners[currentBanner]?._id || 'h1')}
                     initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                    transition={{ duration: 0.6, delay: 0.15 }}
                     className="text-lg sm:text-4xl md:text-5xl lg:text-6xl font-black italic tracking-tighter text-white uppercase line-clamp-2"
                   >
                     {displayBanners[currentBanner]?.headline || displayBanners[currentBanner]?.title || displayBanners[currentBanner]?.name}
                   </motion.h1>
                   <motion.p 
-                    key={currentBanner + (displayBanners[currentBanner]?._id || 'p')}
                     initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                    transition={{ duration: 0.6, delay: 0.25 }}
                     className="mt-1.5 max-w-md text-[9px] font-bold text-purple-100 uppercase tracking-[0.2em] sm:text-sm line-clamp-2"
                   >
                     {displayBanners[currentBanner]?.subtext || displayBanners[currentBanner]?.desc || "Healthcare delivered to your doorstep."}
                   </motion.p>
                   <motion.button 
-                    key={currentBanner + (displayBanners[currentBanner]?._id || 'btn')}
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
+                    transition={{ duration: 0.6, delay: 0.35 }}
                     onClick={() => {
                       const targetUrl = displayBanners[currentBanner]?.ctaUrl || displayBanners[currentBanner]?.link || '/medicines';
                       if (targetUrl.startsWith('http')) window.open(targetUrl, '_blank');
                       else navigate(targetUrl);
                     }}
-                    className="mt-3.5 flex w-fit items-center gap-2 rounded-full bg-[#0057FF] px-5 py-2 text-[9px] font-black text-white shadow-xl hover:bg-white hover:text-[#0057FF] sm:mt-8 sm:px-10 sm:py-3.5 sm:text-xs transition-all active:scale-95 cursor-pointer"
+                    className="mt-3.5 flex w-fit items-center gap-2 rounded-full bg-[#0057FF] px-5 py-2 text-[9px] font-black text-white shadow-xl hover:bg-white hover:text-[#0057FF] sm:mt-6 sm:px-10 sm:py-3.5 sm:text-xs transition-all active:scale-95 cursor-pointer"
                   >
                     <span>{displayBanners[currentBanner]?.ctaLabel || "SHOP NOW"}</span>
                     <ArrowRight size={14} />
@@ -371,9 +367,9 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
           {/* Header */}
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '32px' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0,162,164,0.08)', border: '1px solid rgba(0,162,164,0.2)', borderRadius: '100px', padding: '4px 12px', marginBottom: '10px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 87, 255,0.08)', border: '1px solid rgba(0, 87, 255,0.2)', borderRadius: '100px', padding: '4px 12px', marginBottom: '10px' }}>
                 <span style={{ fontSize: '16px' }}>🛍️</span>
-                <span style={{ fontSize: '11px', fontWeight: 800, color: '#00a2a4', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Browse Categories</span>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: '#0057FF', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Browse Categories</span>
               </div>
               <h2 style={{ fontSize: '28px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.1, margin: 0 }}>
                 Shop by Category
@@ -400,7 +396,7 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
               box-shadow: 0 16px 40px rgba(0,0,0,0.14) !important;
             }
             .cat-card:hover .cat-label {
-              color: #00a2a4 !important;
+              color: #0057FF !important;
             }
             .cat-img-wrapper {
               transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -408,10 +404,10 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
             }
             .cat-group:hover .cat-nav-btn { opacity: 1 !important; }
             .cat-nav-btn:hover {
-              background: linear-gradient(135deg, #00a2a4, #007b7d) !important;
+              background: linear-gradient(135deg, #0057FF, #0046CC) !important;
               color: white !important;
               border-color: transparent !important;
-              box-shadow: 0 4px 20px rgba(0,162,164,0.4) !important;
+              box-shadow: 0 4px 20px rgba(0, 87, 255,0.4) !important;
             }
           `}</style>
 
@@ -548,7 +544,7 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
             </div>
             <button 
               onClick={() => navigate('/medicines')} 
-              className="flex items-center gap-1 text-[#00a2a4] hover:text-[#007b7d] font-bold text-xs md:text-sm transition-colors uppercase tracking-wider"
+              className="flex items-center gap-1 text-red-600 hover:text-red-700 font-bold text-xs md:text-sm transition-colors uppercase tracking-wider cursor-pointer"
             >
               See all <ChevronRight size={16} />
             </button>
@@ -606,7 +602,7 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
             </div>
             <button 
               onClick={() => navigate('/medicines?filter=skin-care')} 
-              className="flex items-center gap-1 text-[#00a2a4] hover:text-[#007b7d] font-bold text-xs md:text-sm transition-colors uppercase tracking-wider"
+              className="flex items-center gap-1 text-red-600 hover:text-red-700 font-bold text-xs md:text-sm transition-colors uppercase tracking-wider cursor-pointer"
             >
               See all <ChevronRight size={16} />
             </button>
@@ -662,7 +658,7 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5 }}
-                  className={`absolute inset-0 flex items-center transition-colors duration-500 ${ayurBanners[currentAyurBanner]?.bg || 'bg-gradient-to-r from-emerald-600 to-teal-700'}`}
+                  className={`absolute inset-0 flex items-center transition-colors duration-500 ${ayurBanners[currentAyurBanner]?.bg || 'bg-gradient-to-r from-emerald-600 to-blue-700'}`}
                 >
                   {/* Right Side Image */}
                   <div className="absolute right-0 h-full w-[70%] overflow-hidden">
@@ -728,7 +724,7 @@ const Home = ({ medicines = [], featured = [], loading = true }) => {
             </div>
             <button 
               onClick={() => navigate('/ayurveda')} 
-              className="flex items-center gap-1 text-[#00a2a4] hover:text-[#007b7d] font-bold text-xs md:text-sm transition-colors uppercase tracking-wider"
+              className="flex items-center gap-1 text-red-600 hover:text-red-700 font-bold text-xs md:text-sm transition-colors uppercase tracking-wider cursor-pointer"
             >
               See all <ChevronRight size={16} />
             </button>

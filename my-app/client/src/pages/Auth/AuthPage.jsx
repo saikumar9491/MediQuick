@@ -1,17 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, Lock, UserPlus, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import AndroidAuthScreen from '../../components/mobile/AndroidAuthScreen';
 import LoginForm from '../../components/AuthModal/LoginForm';
 import SignupForm from '../../components/AuthModal/SignupForm';
 import ForgotPasswordForm from '../../components/AuthModal/ForgotPasswordForm';
+import PromoImagePanel from '../../components/AuthModal/PromoImagePanel';
 
 const AuthPage = () => {
   const { user, authModalView, setAuthModalView } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Determine initial view based on route path or state
+  // Screen size check (desktop vs mobile)
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Determine view based on route path
   useEffect(() => {
     if (location.pathname === '/signup') {
       setAuthModalView('signup');
@@ -30,80 +42,65 @@ const AuthPage = () => {
     }
   }, [user, location, navigate]);
 
-  const activeTab = authModalView === 'signup' ? 'signup' : authModalView === 'forgot-password' ? 'forgot' : 'login';
+  // 1. MOBILE VIEW: Show dedicated Android Native App Login Screen
+  if (isMobile) {
+    return <AndroidAuthScreen />;
+  }
 
+  // 2. DESKTOP / LAPTOP VIEW: Show full desktop website authentication card (with split promo panel)
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-between select-none">
-      {/* Top Header Bar */}
-      <div className="bg-white border-b border-slate-200/80 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-3xs">
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center gap-1.5 text-slate-700 hover:text-[#0057FF] text-xs font-bold transition-colors"
-        >
-          <ArrowLeft size={16} />
-          <span>Home</span>
-        </button>
-
-        {/* Compact Logo */}
-        <div className="flex items-center gap-1.5">
-          <img src="/logo_icon.png" className="h-5.5 w-auto object-contain" alt="MediQuick Logo" />
-          <span className="text-xs font-black tracking-tight uppercase text-slate-900">
-            MEDIQUICK
-          </span>
+    <div className="w-full flex items-center justify-center py-10 px-4 bg-slate-50 min-h-[calc(100vh-140px)]">
+      <div 
+        className="w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-row border border-slate-200/80 min-h-[620px]"
+        style={{
+          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04)',
+        }}
+      >
+        {/* Left Panel: Desktop Promotional Branding */}
+        <div className="w-[45%] shrink-0 hidden md:block">
+          <PromoImagePanel />
         </div>
 
-        <div className="flex items-center gap-1 text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-          <ShieldCheck size={10} />
-          <span>Secure</span>
+        {/* Right Panel: Desktop Auth Form */}
+        <div className="w-full md:w-[55%] p-8 lg:p-12 flex flex-col justify-center overflow-y-auto">
+          {/* View Switcher Tabs on Desktop */}
+          <div className="flex items-center gap-6 mb-8 border-b border-slate-100 pb-3">
+            <button
+              type="button"
+              onClick={() => {
+                setAuthModalView('login');
+                navigate('/login', { replace: true });
+              }}
+              className={`text-sm font-black uppercase tracking-wider pb-2 border-b-2 transition-all cursor-pointer ${
+                authModalView === 'login'
+                  ? 'border-[#0057FF] text-[#0057FF]'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
+              }`}
+            >
+              Sign In
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAuthModalView('signup');
+                navigate('/signup', { replace: true });
+              }}
+              className={`text-sm font-black uppercase tracking-wider pb-2 border-b-2 transition-all cursor-pointer ${
+                authModalView === 'signup'
+                  ? 'border-[#0057FF] text-[#0057FF]'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
+              }`}
+            >
+              Create Account
+            </button>
+          </div>
+
+          {/* Form Rendering */}
+          {authModalView === 'login' && <LoginForm />}
+          {authModalView === 'signup' && <SignupForm />}
+          {authModalView === 'forgot-password' && <ForgotPasswordForm />}
         </div>
-      </div>
-
-      {/* Main Authentication Container */}
-      <div className="flex-1 flex flex-col justify-center px-4 py-6 max-w-md mx-auto w-full">
-        {/* View Switcher Segmented Control */}
-        <div className="bg-slate-200/70 p-1 rounded-2xl flex items-center mb-6 shadow-inner">
-          <button
-            onClick={() => {
-              setAuthModalView('login');
-              navigate('/login', { replace: true });
-            }}
-            className={`flex-1 py-2.5 rounded-xl text-xs font-black tracking-wider uppercase flex items-center justify-center gap-1.5 transition-all ${
-              activeTab === 'login'
-                ? 'bg-white text-[#0057FF] shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <LogIn size={13} />
-            <span>Log In</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setAuthModalView('signup');
-              navigate('/signup', { replace: true });
-            }}
-            className={`flex-1 py-2.5 rounded-xl text-xs font-black tracking-wider uppercase flex items-center justify-center gap-1.5 transition-all ${
-              activeTab === 'signup'
-                ? 'bg-white text-[#0057FF] shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <UserPlus size={13} />
-            <span>Sign Up</span>
-          </button>
-        </div>
-
-        {/* Form Container */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
-          {activeTab === 'login' && <LoginForm />}
-          {activeTab === 'signup' && <SignupForm />}
-          {activeTab === 'forgot' && <ForgotPasswordForm />}
-        </div>
-      </div>
-
-      {/* Footer Assurance */}
-      <div className="py-4 text-center text-[10px] text-slate-400 font-medium">
-        🔒 256-Bit SSL Encrypted Healthcare Account Security
       </div>
     </div>
   );

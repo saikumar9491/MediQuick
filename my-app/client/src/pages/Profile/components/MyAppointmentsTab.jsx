@@ -155,7 +155,7 @@ const MyAppointmentsTab = () => {
                         href={apt.joinLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-4 py-2 rounded-full bg-[#00a2a4] hover:bg-[#008f91] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-full bg-[#0057FF] hover:bg-[#008f91] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
                       >
                         <Video size={14} />
                         <span>Join Session</span>

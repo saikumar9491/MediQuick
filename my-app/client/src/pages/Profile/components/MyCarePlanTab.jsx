@@ -74,7 +74,7 @@ const MyCarePlanTab = () => {
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div>
           <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            <Crown size={18} className="text-[#00a2a4]" />
+            <Crown size={18} className="text-[#0057FF]" />
             My Care Plan Membership
           </h2>
           <p className="text-xs text-slate-400 font-medium mt-0.5">Manage your active subscription, renewal dates, and member perks</p>
@@ -84,13 +84,13 @@ const MyCarePlanTab = () => {
       {subscription && subscription.status === 'Active' ? (
         <div className="bg-white border border-slate-200/70 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
           
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#00a2a4]/5 border border-[#00a2a4]/20 p-5 rounded-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0057FF]/5 border border-[#0057FF]/20 p-5 rounded-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#00a2a4] text-white flex items-center justify-center flex-shrink-0 shadow-md">
+              <div className="w-12 h-12 rounded-2xl bg-[#0057FF] text-white flex items-center justify-center flex-shrink-0 shadow-md">
                 <Crown size={24} />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#00a2a4]">Active Membership</span>
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#0057FF]">Active Membership</span>
                 <h3 className="text-base font-bold text-slate-900">{subscription.planName}</h3>
                 <p className="text-xs text-slate-500 font-medium">Billed upfront via {subscription.paymentMethod}</p>
               </div>
@@ -121,7 +121,7 @@ const MyCarePlanTab = () => {
             <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Enforced Active Benefits</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 font-medium">
-                <Truck size={16} className="text-[#00a2a4]" />
+                <Truck size={16} className="text-[#0057FF]" />
                 <span>Zero Delivery Fee at Checkout</span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 font-medium">
@@ -162,7 +162,7 @@ const MyCarePlanTab = () => {
           <p className="text-xs text-slate-400 max-w-sm mx-auto mb-6">Subscribe to Care Plan to get zero delivery fee on orders and extra discounts on medicines.</p>
           <button
             onClick={() => navigate('/care-plan')}
-            className="px-6 py-2.5 bg-slate-900 hover:bg-[#00a2a4] text-white rounded-full text-xs font-bold transition-all cursor-pointer shadow-md"
+            className="px-6 py-2.5 bg-slate-900 hover:bg-[#0057FF] text-white rounded-full text-xs font-bold transition-all cursor-pointer shadow-md"
           >
             Explore Care Plans
           </button>

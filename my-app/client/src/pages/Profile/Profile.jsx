@@ -17,6 +17,7 @@ import SecurityTab from './components/SecurityTab';
 import MyLabBookingsTab from './components/MyLabBookingsTab';
 import MyAppointmentsTab from './components/MyAppointmentsTab';
 import MyCarePlanTab from './components/MyCarePlanTab';
+import BrandLoader from '../../components/common/BrandLoader';
 
 const Profile = () => {
   const { token, logout } = useAuth();
@@ -79,11 +80,7 @@ const Profile = () => {
   const ActiveComponent = currentTab?.component || MyProfileTab;
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Your Profile..." />;
   }
 
   return (

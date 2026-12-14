@@ -157,7 +157,7 @@ const LabBookingsAdmin = () => {
       {/* Bookings List Grid */}
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="animate-spin text-[#00a2a4] w-8 h-8" />
+          <Loader2 className="animate-spin text-[#0057FF] w-8 h-8" />
         </div>
       ) : filteredBookings.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -203,13 +203,13 @@ const LabBookingsAdmin = () => {
 
                   {/* Address full text */}
                   <div className="text-[10px] text-slate-450 leading-relaxed font-semibold bg-slate-50 p-2.5 rounded-xl border border-slate-100/50">
-                    <MapPin size={10} className="inline mr-1 text-[#00a2a4]" />
+                    <MapPin size={10} className="inline mr-1 text-[#0057FF]" />
                     <span>{booking.address?.streetAddress}, {booking.address?.city}, {booking.address?.state} ({booking.address?.pincode})</span>
                   </div>
 
                   {/* Agent assignment display */}
                   {booking.collectionAgentId && (
-                    <div className="flex justify-between items-center text-[10px] font-bold bg-[#00a2a4]/5 text-[#00a2a4] p-2.5 rounded-xl border border-[#00a2a4]/10">
+                    <div className="flex justify-between items-center text-[10px] font-bold bg-[#0057FF]/5 text-[#0057FF] p-2.5 rounded-xl border border-[#0057FF]/10">
                       <span>Collection Agent:</span>
                       <span>{booking.collectionAgentId}</span>
                     </div>
@@ -234,7 +234,7 @@ const LabBookingsAdmin = () => {
                   {booking.status !== 'Cancelled' && booking.status !== 'Report Ready' && (
                     <button
                       onClick={() => setSelectedBookingId(booking._id)}
-                      className="flex items-center gap-1 py-1.5 px-4 rounded-full bg-[#00a2a4] hover:bg-[#007b7d] text-[11px] font-bold text-white transition-all cursor-pointer shadow-xs"
+                      className="flex items-center gap-1 py-1.5 px-4 rounded-full bg-[#0057FF] hover:bg-[#0046CC] text-[11px] font-bold text-white transition-all cursor-pointer shadow-xs"
                     >
                       <Upload size={11} />
                       <span>Upload PDF Report</span>
@@ -279,7 +279,7 @@ const LabBookingsAdmin = () => {
                 <select
                   value={targetStatus}
                   onChange={(e) => setTargetStatus(e.target.value)}
-                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                 >
                   {statuses.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
@@ -292,7 +292,7 @@ const LabBookingsAdmin = () => {
                   value={agentName}
                   onChange={(e) => setAgentName(e.target.value)}
                   placeholder="e.g. Dr. John Doe"
-                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#00a2a4] focus:bg-white transition-all text-slate-700"
+                  className="w-full bg-slate-50 border border-transparent rounded-xl px-4 py-2.5 text-xs font-semibold outline-none focus:border-[#0057FF] focus:bg-white transition-all text-slate-700"
                 />
               </div>
 
@@ -333,7 +333,7 @@ const LabBookingsAdmin = () => {
             </button>
 
             <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-6 flex items-center gap-2">
-              <Upload size={16} className="text-[#00a2a4]" /> Upload Report PDF
+              <Upload size={16} className="text-[#0057FF]" /> Upload Report PDF
             </h2>
 
             <form onSubmit={handleReportSubmit} className="space-y-4">
@@ -344,7 +344,7 @@ const LabBookingsAdmin = () => {
                   required
                   accept=".pdf"
                   onChange={(e) => setReportFile(e.target.files[0])}
-                  className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-[#00a2a4]/10 file:text-[#00a2a4] hover:file:bg-[#00a2a4]/20"
+                  className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-[#0057FF]/10 file:text-[#0057FF] hover:file:bg-[#0057FF]/20"
                 />
               </div>
 

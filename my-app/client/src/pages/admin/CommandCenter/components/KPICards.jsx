@@ -95,7 +95,7 @@ export const KPICards = () => {
       {/* 7. Active Users Online */}
       <Card className="p-5 flex flex-col hover:shadow-md transition-shadow">
         <div className="flex justify-between items-start">
-          <div className="p-2.5 bg-teal-50 text-teal-600 rounded-lg"><Users className="h-5 w-5" /></div>
+          <div className="p-2.5 bg-blue-50 text-blue-600 rounded-lg"><Users className="h-5 w-5" /></div>
         </div>
         <div className="mt-4">
           <h3 className="text-2xl font-black text-slate-800">{summary.activeUsers}</h3>

@@ -7,17 +7,17 @@ const FeaturedBrands = () => {
   const scrollRef = useRef(null);
 
   const brands = [
-    { name: "Himalaya", logo: "https://i.pinimg.com/1200x/b2/16/ae/b216aeadcf434aff0f744cd316441109.jpg", color: "#e8f5e9" },
-    { name: "Horlicks", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYGZBK5fqq4DOF1ncMX9x8j5buAtfyvXl6Eg&s", color: "#fff8e1" },
-    { name: "Omron", logo: "https://logowik.com/content/uploads/images/omron5779.jpg", color: "#e3f2fd" },
-    { name: "Moov", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzbV10OmJFxQiUVwIPUFjflSmVHaZyRxQFGA&s", color: "#fce4ec" },
-    { name: "Dr. Morepen", logo: "https://media.licdn.com/dms/image/v2/C4E0BAQFj9xmjoi9Ccg/company-logo_200_200/company-logo_200_200/0/1630643946445?e=2147483647&v=beta&t=EGJjuMhTrRnMXN4MN74ZpN6nj5f0jjjOPC1NphqvgfE", color: "#e8eaf6" },
-    { name: "Bare Anatomy", logo: "https://i0.wp.com/www.hamroshringar.com/wp-content/uploads/2022/03/bare-anatomy-logo.webp?fit=600%2C400&ssl=1", color: "#f3e5f5" },
-    { name: "Dabur", logo: "https://static.wikia.nocookie.net/logopedia/images/6/62/Dabur_new.jpg/revision/latest?cb=20200323060319", color: "#fff3e0" },
-    { name: "Chemist at Play", logo: "https://m.media-amazon.com/images/I/31VHGbtF85L.jpg", color: "#e0f7fa" },
-    { name: "Nivea", logo: "https://cdn.freebiesupply.com/logos/large/2x/nivea-2-logo-png-transparent.png", color: "#e3f2fd" },
-    { name: "Protinex", logo: "https://www.protinex.com/wp-content/themes/protinex/assets/images/logo.svg", color: "#fce4ec" },
-    { name: "Cetaphil", logo: "https://i.pinimg.com/1200x/4b/c7/1b/4bc71be1e103635a2f5d1ca0299e42a8.jpg", color: "#e8f5e9" },
+    { name: "Himalaya", logo: "https://i.pinimg.com/1200x/b2/16/ae/b216aeadcf434aff0f744cd316441109.jpg", color: "#c8e6c9" },
+    { name: "Horlicks", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYGZBK5fqq4DOF1ncMX9x8j5buAtfyvXl6Eg&s", color: "#fde68a" },
+    { name: "Omron", logo: "https://logowik.com/content/uploads/images/omron5779.jpg", color: "#bae6fd" },
+    { name: "Moov", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzbV10OmJFxQiUVwIPUFjflSmVHaZyRxQFGA&s", color: "#fbcfe8" },
+    { name: "Dr. Morepen", logo: "https://media.licdn.com/dms/image/v2/C4E0BAQFj9xmjoi9Ccg/company-logo_200_200/company-logo_200_200/0/1630643946445?e=2147483647&v=beta&t=EGJjuMhTrRnMXN4MN74ZpN6nj5f0jjjOPC1NphqvgfE", color: "#c7d2fe" },
+    { name: "Bare Anatomy", logo: "https://i0.wp.com/www.hamroshringar.com/wp-content/uploads/2022/03/bare-anatomy-logo.webp?fit=600%2C400&ssl=1", color: "#e9d5ff" },
+    { name: "Dabur", logo: "https://static.wikia.nocookie.net/logopedia/images/6/62/Dabur_new.jpg/revision/latest?cb=20200323060319", color: "#fed7aa" },
+    { name: "Chemist at Play", logo: "https://m.media-amazon.com/images/I/31VHGbtF85L.jpg", color: "#a5f3fc" },
+    { name: "Nivea", logo: "https://cdn.freebiesupply.com/logos/large/2x/nivea-2-logo-png-transparent.png", color: "#bfdbfe" },
+    { name: "Protinex", logo: "https://www.protinex.com/wp-content/themes/protinex/assets/images/logo.svg", color: "#fbcfe8" },
+    { name: "Cetaphil", logo: "https://i.pinimg.com/1200x/4b/c7/1b/4bc71be1e103635a2f5d1ca0299e42a8.jpg", color: "#bbf7d0" },
   ];
 
   const scroll = (direction) => {
@@ -27,15 +27,15 @@ const FeaturedBrands = () => {
   };
 
   return (
-    <section style={{ background: 'linear-gradient(180deg, #f8fffe 0%, #ffffff 100%)', padding: '48px 0' }}>
+    <section style={{ background: 'linear-gradient(180deg, #f8faff 0%, #ffffff 100%)', padding: '48px 0' }}>
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
 
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '32px' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0,162,164,0.08)', border: '1px solid rgba(0,162,164,0.2)', borderRadius: '100px', padding: '4px 12px', marginBottom: '10px' }}>
-              <Sparkles size={12} color="#00a2a4" />
-              <span style={{ fontSize: '11px', fontWeight: 800, color: '#00a2a4', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Trusted Partners</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 87, 255,0.08)', border: '1px solid rgba(0, 87, 255,0.2)', borderRadius: '4px', padding: '4px 12px', marginBottom: '10px' }}>
+              <Sparkles size={12} color="#0057FF" />
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#0057FF', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Trusted Partners</span>
             </div>
             <h2 style={{ fontSize: '28px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.1, margin: 0 }}>
               Top Brands
@@ -50,19 +50,19 @@ const FeaturedBrands = () => {
             style={{
               display: 'flex', alignItems: 'center', gap: '6px',
               padding: '10px 20px',
-              borderRadius: '100px',
-              background: 'linear-gradient(135deg, #00a2a4, #007b7d)',
+              borderRadius: '4px',
+              background: 'linear-gradient(135deg, #EF4444, #DC2626)',
               color: 'white',
               fontWeight: 700,
               fontSize: '13px',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: '0 4px 15px rgba(0,162,164,0.3)',
+              boxShadow: '0 4px 15px rgba(239, 68, 68, 0.3)',
               transition: 'all 0.2s',
               flexShrink: 0,
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(0,162,164,0.4)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,162,164,0.3)'; }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(239, 68, 68, 0.42)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(239, 68, 68, 0.3)'; }}
           >
             Explore All <ChevronRight size={15} />
           </button>
@@ -124,14 +124,14 @@ const FeaturedBrands = () => {
                   style={{
                     width: '110px',
                     height: '110px',
-                    borderRadius: '20px',
-                    background: brand.color,
+                    borderRadius: '50%',
+                    background: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     padding: '18px',
                     transition: 'all 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-                    border: '1.5px solid rgba(0,0,0,0.05)',
+                    border: '1.5px solid #e2e8f0',
                     boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
                     position: 'relative',
                     overflow: 'hidden',
@@ -140,7 +140,14 @@ const FeaturedBrands = () => {
                   <img
                     src={brand.logo}
                     alt={brand.name}
-                    style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', position: 'relative', zIndex: 1, transition: 'transform 0.25s ease' }}
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
+                      objectFit: 'contain',
+                      position: 'relative',
+                      zIndex: 1,
+                      transition: 'transform 0.25s ease',
+                    }}
                     onError={e => { e.target.style.display = 'none'; }}
                   />
                 </div>
@@ -177,6 +184,8 @@ const FeaturedBrands = () => {
           .brand-logo-wrapper {
             width: 120px !important;
             height: 120px !important;
+            border-radius: 50% !important;
+            background: #ffffff !important;
           }
         }
 
@@ -194,7 +203,7 @@ const FeaturedBrands = () => {
         }
 
         .brand-nav-btn:hover {
-          background: linear-gradient(135deg, #00a2a4, #007b7d) !important;
+          background: linear-gradient(135deg, #0057FF, #0046CC) !important;
           color: white !important;
           border-color: transparent !important;
           transform: translateY(-50%) scale(1.1) !important;

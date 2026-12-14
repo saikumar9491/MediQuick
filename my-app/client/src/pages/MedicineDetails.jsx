@@ -249,7 +249,7 @@ const MedicineDetails = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white">
-        <div className="w-12 h-12 border-4 border-[#00a2a4] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="w-12 h-12 border-4 border-[#0057FF] border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Loading Product Data...</p>
       </div>
     );
@@ -319,9 +319,9 @@ const MedicineDetails = () => {
         {/* Breadcrumbs & Sold Tag */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8">
           <nav className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
-            <span className="cursor-pointer hover:text-[#00a2a4] transition-colors" onClick={() => navigate('/')}>Home</span>
+            <span className="cursor-pointer hover:text-[#0057FF] transition-colors" onClick={() => navigate('/')}>Home</span>
             <ChevronRight size={10} strokeWidth={3} className="opacity-30" />
-            <span className="cursor-pointer hover:text-[#00a2a4] transition-colors" onClick={() => navigate('/medicines')}>Medicines</span>
+            <span className="cursor-pointer hover:text-[#0057FF] transition-colors" onClick={() => navigate('/medicines')}>Medicines</span>
             <ChevronRight size={10} strokeWidth={3} className="opacity-30" />
             <span className="text-slate-900 truncate max-w-[200px] italic">{medicine.name}</span>
           </nav>
@@ -359,7 +359,7 @@ const MedicineDetails = () => {
                   >
                     <Heart className={`h-6 w-6 ${isWishlisted ? 'fill-current' : ''}`} />
                   </button>
-                  <button className="h-12 w-12 rounded-full bg-white shadow-xl flex items-center justify-center text-slate-400 hover:text-[#00a2a4] transition-all active:scale-95">
+                  <button className="h-12 w-12 rounded-full bg-white shadow-xl flex items-center justify-center text-slate-400 hover:text-[#0057FF] transition-all active:scale-95">
                     <Share2 size={20} />
                   </button>
                 </div>
@@ -390,7 +390,7 @@ const MedicineDetails = () => {
                       }}
                     >
                       <div className="absolute bottom-6 left-6 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 text-white">
-                        <Maximize2 size={12} className="text-teal-400" />
+                        <Maximize2 size={12} className="text-blue-400" />
                         <span className="text-[9px] font-black uppercase tracking-widest">Detail View Active</span>
                       </div>
                     </motion.div>
@@ -414,7 +414,7 @@ const MedicineDetails = () => {
                   { icon: RotateCcw, label: 'Easy Returns', desc: '7 Day Policy' }
                 ].map((item, i) => (
                   <div key={i} className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-center space-y-2">
-                    <div className="w-10 h-10 rounded-2xl bg-white shadow-sm flex items-center justify-center mx-auto text-[#00a2a4]">
+                    <div className="w-10 h-10 rounded-2xl bg-white shadow-sm flex items-center justify-center mx-auto text-[#0057FF]">
                       <item.icon size={18} />
                     </div>
                     <h5 className="text-[9px] font-black uppercase tracking-widest text-slate-800 leading-none">{item.label}</h5>
@@ -435,8 +435,8 @@ const MedicineDetails = () => {
                   <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                     {medicine.category}
                   </span>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-700 rounded-full border border-teal-100 font-bold text-[10px] uppercase tracking-wider self-start">
-                    <span className="h-1.5 w-1.5 bg-teal-500 rounded-full animate-ping"></span>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-100 font-bold text-[10px] uppercase tracking-wider self-start">
+                    <span className="h-1.5 w-1.5 bg-blue-500 rounded-full animate-ping"></span>
                     <span>42 units sold in last 24 hrs</span>
                   </div>
                 </div>
@@ -462,7 +462,7 @@ const MedicineDetails = () => {
 
               {/* Stock Status & Delivery Promise */}
               <div className="space-y-2">
-                <p className="text-xs font-bold text-emerald-600">In Stock</p>
+                <p className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-green-600 text-white text-xs font-bold shadow-2xs w-fit">In Stock</p>
                 {isServiceable ? (
                   <p className="text-xs text-slate-500 font-medium">
                     FREE delivery <span className="font-bold text-slate-800">{deliveryInfo?.deliveryDateString || 'Tomorrow'}</span>
@@ -553,7 +553,7 @@ const MedicineDetails = () => {
                         <span>{variant.icon}</span>
                         <span>{variant.label}</span>
                         {variant.info && (
-                          <span className={`text-[9px] font-black ${isSelected ? 'text-teal-400' : 'text-slate-400'}`}>
+                          <span className={`text-[9px] font-black ${isSelected ? 'text-blue-400' : 'text-slate-400'}`}>
                             {variant.info}
                           </span>
                         )}
@@ -573,7 +573,7 @@ const MedicineDetails = () => {
                 <div className="flex flex-col gap-3">
                   <button 
                     onClick={handleAddToCart}
-                    className="w-full bg-[#1e293b] hover:bg-slate-800 text-white py-3.5 rounded-full text-xs font-black uppercase tracking-widest transition-all active:scale-95 cursor-pointer shadow-md flex items-center justify-center"
+                    className="w-full bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-full text-xs font-black uppercase tracking-widest transition-all active:scale-95 cursor-pointer shadow-md flex items-center justify-center"
                   >
                     Add to Cart
                   </button>
@@ -589,7 +589,7 @@ const MedicineDetails = () => {
                 <div className="flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Quantity</p>
-                    <p className="text-[11px] font-bold text-[#00a2a4]">{selectedVariant.label} package yield</p>
+                    <p className="text-[11px] font-bold text-[#0057FF]">{selectedVariant.label} package yield</p>
                   </div>
                   <div className="flex items-center gap-5 bg-white p-1 rounded-xl shadow-sm border border-slate-100">
                     <button 
@@ -650,7 +650,7 @@ const MedicineDetails = () => {
         {related.length > 0 && (
           <div className="mt-20 rounded-[36px] bg-white border border-slate-100 p-6 sm:p-8 space-y-6">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-[#00a2a4] shadow-sm">
+              <div className="h-8 w-8 rounded-xl bg-blue-50 flex items-center justify-center text-[#0057FF] shadow-sm">
                 <Package size={16} />
               </div>
               <div>
@@ -687,7 +687,7 @@ const MedicineDetails = () => {
                   <div className="h-16 w-16 flex items-center justify-center mb-2">
                     <img src={medicine.image} className="max-h-full max-w-full object-contain mix-blend-multiply" alt="" />
                   </div>
-                  <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest bg-teal-50 text-[#00a2a4] px-2 py-0.5 rounded-full self-start mb-1">THIS ITEM</span>
+                  <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest bg-blue-50 text-[#0057FF] px-2 py-0.5 rounded-full self-start mb-1">THIS ITEM</span>
                   <p className="text-[10px] font-bold text-slate-800 line-clamp-1 mt-1 text-left w-full">{medicine.name}</p>
                   <div className="flex items-center gap-2 mt-1 w-full text-left">
                     <span className="text-[11px] font-black text-slate-900">₹{Math.round(finalPrice * selectedVariant.multiplier)}</span>
@@ -738,8 +738,8 @@ const MedicineDetails = () => {
 
               {/* Bundle Calculation Card */}
               <div className="w-full lg:w-64 rounded-3xl bg-[#f4f7f6] border border-slate-100 p-6 flex flex-col justify-between items-center text-center">
-                <span className="text-[9px] font-black uppercase tracking-widest text-[#00a2a4] bg-teal-50 px-2.5 py-1 rounded-full flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 bg-[#00a2a4] rounded-full"></span> RECENTLY VIEWED
+                <span className="text-[9px] font-black uppercase tracking-widest text-[#0057FF] bg-blue-50 px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 bg-[#0057FF] rounded-full"></span> RECENTLY VIEWED
                 </span>
                 <div className="my-5">
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{checkedBundleItems.length} Items Total</p>
@@ -760,12 +760,12 @@ const MedicineDetails = () => {
         <section className="mt-32">
           <div className="flex items-end justify-between mb-12 px-4">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tighter text-slate-900 uppercase italic">Similar <span className="text-[#00a2a4]">Clinical Hits</span></h2>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tighter text-slate-900 uppercase italic">Similar <span className="text-[#0057FF]">Clinical Hits</span></h2>
               <p className="mt-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Curated Expert Recommendations</p>
             </div>
             <button 
               onClick={() => navigate('/medicines')} 
-              className="group hidden sm:flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-slate-900 hover:text-[#00a2a4] transition-colors"
+              className="group hidden sm:flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-red-600 hover:text-red-700 transition-colors"
             >
               View All <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </button>

@@ -10,6 +10,7 @@ import OrdersFilterTabs from './components/OrdersFilterTabs';
 import OrderCard from './components/OrderCard';
 import OrderDetailView from './components/OrderDetailView';
 import EmptyOrdersState from './components/EmptyOrdersState';
+import BrandLoader from '../../components/common/BrandLoader';
 
 const MyOrders = () => {
   const { token } = useAuth();
@@ -88,11 +89,7 @@ const MyOrders = () => {
   });
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-        <Loader2 className="animate-spin text-blue-600" size={32} />
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Your Orders..." />;
   }
 
   return (

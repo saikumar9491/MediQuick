@@ -128,7 +128,7 @@ const CartItemRow = ({ item, onQuantityChange, onRemove, disabled }) => {
 
           {/* In Stock check badge */}
           {!isOos && (
-            <div className="flex items-center gap-1.5 mt-2 bg-green-50 text-[#16A34A] border border-green-200/50 px-2 py-0.5 rounded-full w-fit text-[9px] font-black uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 mt-2 bg-green-600 text-white border border-green-600 px-2.5 py-0.5 rounded-full w-fit text-[9px] font-black uppercase tracking-wider shadow-2xs">
               In Stock
             </div>
           )}

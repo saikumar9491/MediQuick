@@ -9,6 +9,7 @@ import { addItem } from '../../api/cart';
 
 import WishlistGrid from './components/WishlistGrid';
 import EmptyWishlistState from './components/EmptyWishlistState';
+import BrandLoader from '../../components/common/BrandLoader';
 
 const Wishlist = () => {
   const { token } = useAuth();
@@ -103,11 +104,7 @@ const Wishlist = () => {
     });
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-        <Loader2 className="animate-spin text-blue-600" size={32} />
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Saved Items..." />;
   }
 
   return (

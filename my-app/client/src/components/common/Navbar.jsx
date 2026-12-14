@@ -782,19 +782,21 @@ const Navbar = ({ medicines = [] }) => {
         )}
       </AnimatePresence>
 
-      {/* Mobile Bottom Navigation (Exact Mockup Style) */}
-      <nav className="fixed bottom-4 left-5 right-5 z-50 flex items-center justify-around bg-[#181d28] h-14 rounded-full lg:hidden shadow-[0_12px_32px_rgba(0,0,0,0.4)] border border-white/10 px-4">
+      {/* Mobile Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around bg-white h-14 lg:hidden px-4">
         {[
-          { icon: <Home size={20} />, path: '/' },
-          { icon: <LayoutGrid size={20} />, path: '/medicines' },
-          { icon: <ShoppingBag size={20} />, path: '/cart' },
-          { icon: <User size={20} />, path: '/profile' },
+          { icon: <Home size={20} strokeWidth={location.pathname === '/' ? 2.5 : 2} />, path: '/' },
+          { icon: <LayoutGrid size={20} strokeWidth={location.pathname === '/medicines' ? 2.5 : 2} />, path: '/medicines' },
+          { icon: <ShoppingBag size={20} strokeWidth={location.pathname === '/cart' ? 2.5 : 2} />, path: '/cart' },
+          { icon: <User size={20} strokeWidth={location.pathname === '/profile' ? 2.5 : 2} />, path: '/profile' },
         ].map((item, idx) => (
           <Link
             key={idx}
             to={item.path}
-            className={`flex items-center justify-center p-2 transition-all ${
-              location.pathname === item.path ? 'text-white scale-110' : 'text-slate-400 hover:text-white'
+            className={`flex items-center justify-center p-2 rounded-full transition-all ${
+              location.pathname === item.path
+                ? 'text-black bg-slate-100 scale-110'
+                : 'text-black/80 hover:text-black hover:bg-slate-50'
             }`}
           >
             {item.icon}

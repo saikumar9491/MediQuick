@@ -32,7 +32,7 @@ const InputField = ({ label, icon, type = 'text', value, onChange, placeholder, 
           transition: 'all 0.2s',
           boxSizing: 'border-box',
         }}
-        onFocus={e => { e.target.style.border = '1.5px solid #00a2a4'; e.target.style.background = 'white'; e.target.style.boxShadow = '0 0 0 3px rgba(0,162,164,0.1)'; }}
+        onFocus={e => { e.target.style.border = '1.5px solid #0057FF'; e.target.style.background = 'white'; e.target.style.boxShadow = '0 0 0 3px rgba(0, 87, 255,0.1)'; }}
         onBlur={e => { e.target.style.border = '1.5px solid #e5e7eb'; e.target.style.background = '#f9fafb'; e.target.style.boxShadow = 'none'; }}
       />
       {rightElement && (
@@ -98,13 +98,13 @@ const LoginForm = () => {
     <div className="w-full">
       {/* Header */}
       <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-4" style={{ background: 'rgba(0,162,164,0.08)', border: '1px solid rgba(0,162,164,0.15)' }}>
-          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00a2a4', display: 'inline-block' }} />
-          <span style={{ fontSize: '11px', fontWeight: 700, color: '#00a2a4', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Welcome Back</span>
+        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-4" style={{ background: 'rgba(0, 87, 255,0.08)', border: '1px solid rgba(0, 87, 255,0.15)' }}>
+          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#0057FF', display: 'inline-block' }} />
+          <span style={{ fontSize: '11px', fontWeight: 700, color: '#0057FF', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Welcome Back</span>
         </div>
         <h2 style={{ fontSize: '26px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
           Sign in to<br />
-          <span style={{ color: '#00a2a4' }}>MediQuick</span>
+          <span style={{ color: '#0057FF' }}>MediQuick</span>
         </h2>
         <p style={{ fontSize: '13px', color: '#6b7280', marginTop: '6px' }}>Your health, delivered in minutes</p>
       </div>
@@ -169,14 +169,14 @@ const LoginForm = () => {
               type="checkbox"
               checked={rememberMe}
               onChange={e => setRememberMe(e.target.checked)}
-              style={{ accentColor: '#00a2a4', width: 15, height: 15 }}
+              style={{ accentColor: '#0057FF', width: 15, height: 15 }}
             />
             <span style={{ fontSize: '13px', color: '#6b7280', fontWeight: 500 }}>Remember me</span>
           </label>
           <button
             type="button"
             onClick={() => setAuthModalView('forgot-password')}
-            style={{ fontSize: '13px', fontWeight: 700, color: '#00a2a4', background: 'none', border: 'none', cursor: 'pointer' }}
+            style={{ fontSize: '13px', fontWeight: 700, color: '#0057FF', background: 'none', border: 'none', cursor: 'pointer' }}
           >
             Forgot Password?
           </button>
@@ -190,18 +190,18 @@ const LoginForm = () => {
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             padding: '14px',
             borderRadius: '14px',
-            background: loading ? '#9ca3af' : 'linear-gradient(135deg, #00a2a4, #007b7d)',
+            background: loading ? '#9ca3af' : 'linear-gradient(135deg, #0057FF, #0046CC)',
             color: 'white',
             fontWeight: 800,
             fontSize: '14px',
             border: 'none',
             cursor: loading ? 'not-allowed' : 'pointer',
-            boxShadow: loading ? 'none' : '0 4px 20px rgba(0,162,164,0.4)',
+            boxShadow: loading ? 'none' : '0 4px 20px rgba(0, 87, 255,0.4)',
             transition: 'all 0.2s',
             marginTop: '8px',
           }}
-          onMouseEnter={e => { if (!loading) { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 6px 25px rgba(0,162,164,0.5)'; }}}
-          onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 20px rgba(0,162,164,0.4)'; }}
+          onMouseEnter={e => { if (!loading) { e.target.style.transform = 'translateY(-1px)'; e.target.style.boxShadow = '0 6px 25px rgba(0, 87, 255,0.5)'; }}}
+          onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 20px rgba(0, 87, 255,0.4)'; }}
         >
           {loading ? (
             <><Loader2 size={17} className="animate-spin" /> Signing in...</>
@@ -215,7 +215,7 @@ const LoginForm = () => {
           <button
             type="button"
             onClick={() => setAuthModalView('signup')}
-            style={{ fontSize: '13px', fontWeight: 800, color: '#00a2a4', background: 'none', border: 'none', cursor: 'pointer' }}
+            style={{ fontSize: '13px', fontWeight: 800, color: '#0057FF', background: 'none', border: 'none', cursor: 'pointer' }}
           >
             Create one free →
           </button>

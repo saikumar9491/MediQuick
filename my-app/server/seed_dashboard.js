@@ -110,7 +110,7 @@ const seedDashboard = async () => {
     // 4. Seed Settings
     console.log("⚙ Seeding settings...");
     const settings = new Setting({
-      storeName: "MediQuick+ Amritsar",
+      storeName: "MediQuick",
       logo: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=200&auto=format&fit=crop&q=80",
       banner: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&auto=format&fit=crop&q=80",
       shippingCharges: 50,

@@ -9,7 +9,7 @@ const ServicesGrid = () => {
   const services = [
     { title: "Medicines", img: "💊", desc: "Flat 25% Off", color: "text-orange-600", path: "/medicines" },
     { title: "Lab Tests", img: "🔬", desc: "Up to 70% Off", color: "text-lab-tests", path: "/lab-tests" },
-    { title: "Consult Doctor", img: "👨‍⚕️", desc: "Online Chat", color: "text-teal-600", path: "/consult" },
+    { title: "Consult Doctor", img: "👨‍⚕️", desc: "Online Chat", color: "text-blue-600", path: "/consult" },
     { title: "Ayurveda", img: "🌿", desc: "Pure Herbal", color: "text-green-600", path: "/ayurveda" },
     { title: "Care Plan", img: "💳", desc: "Extra Savings", color: "text-red-600", path: "/care-plan" },
     { title: "Skin Care", img: "✨", desc: "Dermatologist Approved", color: "text-pink-600", path: "/skin-care" },
@@ -32,7 +32,7 @@ const ServicesGrid = () => {
           <div className="hidden md:block">
             <Link
               to="/all-services"
-              className="text-xs font-black text-blue-600 underline decoration-2 underline-offset-4 hover:text-blue-700"
+              className="text-xs font-black text-red-600 underline decoration-2 underline-offset-4 hover:text-red-700"
             >
               VIEW ALL SERVICES
             </Link>
@@ -73,7 +73,7 @@ const ServicesGrid = () => {
 
         {/* Mobile View Link */}
         <div className="mt-8 text-center md:hidden">
-          <Link to="/all-services" className="text-xs font-black uppercase text-blue-600">
+          <Link to="/all-services" className="text-xs font-black uppercase text-red-600 hover:text-red-700">
             View All Services
           </Link>
         </div>

@@ -45,12 +45,12 @@ const cardGradients = [
     hover: 'hover:shadow-violet-200'
   },
   {
-    bg: 'from-teal-500 via-[#00a2a4] to-emerald-600',
-    light: 'from-teal-50 to-emerald-50',
-    accent: '#00a2a4',
+    bg: 'from-blue-500 via-[#0057FF] to-emerald-600',
+    light: 'from-blue-50 to-emerald-50',
+    accent: '#0057FF',
     badge: 'bg-white/20 text-white',
     iconBg: 'bg-white/20',
-    hover: 'hover:shadow-teal-200'
+    hover: 'hover:shadow-blue-200'
   },
   {
     bg: 'from-rose-500 via-pink-600 to-red-500',
@@ -77,7 +77,7 @@ const cardGradients = [
     hover: 'hover:shadow-blue-200'
   },
   {
-    bg: 'from-green-500 via-emerald-500 to-teal-500',
+    bg: 'from-green-500 via-emerald-500 to-blue-500',
     light: 'from-green-50 to-emerald-50',
     accent: '#10b981',
     badge: 'bg-white/20 text-white',
@@ -316,13 +316,13 @@ const AllCategoriesPage = () => {
 
         {/* ─── HERO SECTION ─── */}
         <section className="relative mb-12 overflow-hidden rounded-[32px]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(0,162,164,0.15)_0%,transparent_70%),radial-gradient(circle_at_20%_80%,rgba(124,58,237,0.1)_0%,transparent_60%),linear-gradient(135deg,#0a1628_0%,#0c2340_40%,#062a2b_100%)]" />
-          <div className="absolute top-6 right-20 w-48 h-48 rounded-full bg-[#00a2a4]/10 blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(0, 87, 255,0.15)_0%,transparent_70%),radial-gradient(circle_at_20%_80%,rgba(124,58,237,0.1)_0%,transparent_60%),linear-gradient(135deg,#0a1628_0%,#0c2340_40%,#062a2b_100%)]" />
+          <div className="absolute top-6 right-20 w-48 h-48 rounded-full bg-[#0057FF]/10 blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-40 w-64 h-32 rounded-full bg-violet-600/10 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 px-8 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row items-center lg:items-start gap-8 justify-between">
             <div className="max-w-xl text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00a2a4]/20 border border-[#00a2a4]/30 text-[10px] font-black uppercase tracking-[0.18em] text-[#00d4d6] mb-4">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0057FF]/20 border border-[#0057FF]/30 text-[10px] font-black uppercase tracking-[0.18em] text-[#00d4d6] mb-4">
                 <Layers size={12} /> Complete Health Directory
               </span>
 
@@ -359,7 +359,7 @@ const AllCategoriesPage = () => {
               {['Vitamins', 'Skin Care', 'Diabetes', 'Heart Health', 'Ayurveda', 'Fitness'].map((name, i) => {
                 const colors = [
                   'from-violet-500 to-indigo-600',
-                  'from-teal-500 to-[#00a2a4]',
+                  'from-blue-500 to-[#0057FF]',
                   'from-rose-500 to-pink-600',
                   'from-amber-500 to-orange-500',
                   'from-green-500 to-emerald-600',
@@ -388,7 +388,7 @@ const AllCategoriesPage = () => {
               placeholder="Search any category or subcategory..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-slate-200 pl-13 pr-12 py-4 rounded-full text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#00a2a4] focus:shadow-[0_0_0_4px_rgba(0,162,164,0.1)] transition-all shadow-sm"
+              className="w-full bg-white border border-slate-200 pl-13 pr-12 py-4 rounded-full text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#0057FF] focus:shadow-[0_0_0_4px_rgba(0, 87, 255,0.1)] transition-all shadow-sm"
             />
             {searchQuery && (
               <button
@@ -430,7 +430,7 @@ const AllCategoriesPage = () => {
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex-1 h-px bg-slate-200/80" />
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 flex items-center gap-2">
-                  <LayoutGrid size={14} className="text-[#00a2a4]" />
+                  <LayoutGrid size={14} className="text-[#0057FF]" />
                   {totalDepts} Health Departments
                 </span>
                 <div className="flex-1 h-px bg-slate-200/80" />
@@ -454,7 +454,7 @@ const AllCategoriesPage = () => {
             </p>
             <button
               onClick={() => setSearchQuery('')}
-              className="px-6 py-2.5 bg-slate-900 hover:bg-[#00a2a4] text-white rounded-full text-xs font-bold transition-all cursor-pointer shadow-md"
+              className="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-full text-xs font-bold transition-all cursor-pointer shadow-md"
             >
               View All Categories
             </button>
@@ -473,7 +473,7 @@ const AllCategoriesPage = () => {
             </div>
             <button
               onClick={() => navigate('/medicines')}
-              className="flex-shrink-0 px-7 py-3.5 bg-gradient-to-r from-[#00a2a4] to-teal-500 text-white text-sm font-bold rounded-full hover:shadow-lg hover:shadow-[#00a2a4]/30 transition-all cursor-pointer flex items-center gap-2 group"
+              className="flex-shrink-0 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white text-sm font-bold rounded-full hover:shadow-lg hover:shadow-red-500/30 transition-all cursor-pointer flex items-center gap-2 group"
             >
               <span>View All Medicines</span>
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

@@ -6,7 +6,7 @@ import {
   Tag, Zap, Megaphone, ShoppingBag, Cpu, Bell, SplitSquareHorizontal,
   Users, MessageSquare, Star, Search, LifeBuoy,
   AlertOctagon, Radio, Eye, BarChart2, Settings,
-  LogOut, Menu, ChevronRight, Home, ChevronDown, Stethoscope, Calendar, UserCheck, Layout, Image
+  LogOut, Menu, ChevronRight, Home, ChevronDown, Stethoscope, Calendar, UserCheck, Layout, Image, Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
@@ -35,18 +35,18 @@ const SidebarContent = ({ sidebarOpen, toggleSidebar, activeTab, handleTabClick,
   return (
     <div className="flex flex-col h-full bg-white text-slate-700 border-r border-slate-200/80">
     {/* Brand Header */}
-    <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200/80 bg-[#065F60] text-white">
+    <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200/80 bg-[#0057FF] text-white">
       <div className="flex items-center gap-2.5">
         <img src="/logo_icon.png" className="h-8 w-auto object-contain brightness-0 invert" alt="MediQuick Logo" />
         {sidebarOpen && (
           <div>
-            <h1 className="text-sm font-black tracking-wider uppercase text-white">Midiquick</h1>
-            <p className="text-[9px] font-bold text-teal-200 tracking-widest uppercase">Admin Control Hub</p>
+            <h1 className="text-sm font-black tracking-wider uppercase text-white">MediQuick</h1>
+            <p className="text-[9px] font-bold text-blue-200 tracking-widest uppercase">Admin Control Hub</p>
           </div>
         )}
       </div>
       {sidebarOpen && (
-        <button onClick={toggleSidebar} className="hidden lg:block text-teal-200 hover:text-white transition-colors">
+        <button onClick={toggleSidebar} className="hidden lg:block text-blue-200 hover:text-white transition-colors">
           <ChevronRight className={`h-4.5 w-4.5 transform transition-transform rotate-180`} />
         </button>
       )}
@@ -80,13 +80,13 @@ const SidebarContent = ({ sidebarOpen, toggleSidebar, activeTab, handleTabClick,
                     onClick={() => handleTabClick(item.id)}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-all ${
                       isTabActive
-                        ? 'bg-teal-50 text-teal-700 font-bold border-l-4 border-teal-500 rounded-l-none'
+                        ? 'bg-blue-50 text-blue-700 font-bold border-l-4 border-blue-500 rounded-l-none'
                         : 'hover:bg-slate-50 text-slate-600'
                     }`}
                     title={!sidebarOpen ? item.label : ''}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`h-4.5 w-4.5 ${isTabActive ? 'text-teal-600' : 'text-slate-400'}`} />
+                      <Icon className={`h-4.5 w-4.5 ${isTabActive ? 'text-blue-600' : 'text-slate-400'}`} />
                       {sidebarOpen && <span>{item.label}</span>}
                     </div>
                   </button>
@@ -198,6 +198,7 @@ const AdminLayout = () => {
     {
       title: 'Engagement & Support',
       items: [
+        { id: 'ai-training', label: 'AI Chatbot & Training', icon: Sparkles },
         { id: 'customers', label: 'Customers', icon: Users },
         { id: 'messages', label: 'Messages', icon: MessageSquare },
         { id: 'reviews', label: 'Reviews', icon: Star },
@@ -307,7 +308,7 @@ const AdminLayout = () => {
               <input
                 type="text"
                 placeholder="Search hub..."
-                className="w-64 pl-9 pr-4 py-2 text-xs bg-slate-50 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-500 focus:bg-white transition-all text-slate-800 placeholder-slate-400 shadow-sm"
+                className="w-64 pl-9 pr-4 py-2 text-xs bg-slate-50 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500 focus:bg-white transition-all text-slate-800 placeholder-slate-400 shadow-sm"
               />
             </div>
           </div>
@@ -316,14 +317,14 @@ const AdminLayout = () => {
             {/* Go back to Home */}
             <button 
               onClick={() => navigate('/')}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-[10px] font-black uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer mr-1"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer mr-1"
             >
               <Home className="h-3.5 w-3.5" />
               <span className="hidden md:inline">View Live Store</span>
             </button>
 
             {/* Notification Bell */}
-            <button className="p-2 text-slate-500 hover:text-teal-600 rounded-lg hover:bg-teal-50 transition-all relative">
+            <button className="p-2 text-slate-500 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-all relative">
               <Bell className="h-4.5 w-4.5" />
               <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-rose-500 rounded-full border-2 border-white"></span>
             </button>
@@ -332,7 +333,7 @@ const AdminLayout = () => {
             <div className="flex items-center gap-3 pl-4 border-l border-slate-200 ml-2 cursor-pointer hover:opacity-80 transition-opacity">
               <div className="text-right hidden sm:block">
                 <p className="text-xs font-bold text-slate-700">Admin Profile</p>
-                <p className="text-[9px] font-black uppercase tracking-widest text-teal-600">Superadmin</p>
+                <p className="text-[9px] font-black uppercase tracking-widest text-blue-600">Superadmin</p>
               </div>
               <img 
                 src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" 

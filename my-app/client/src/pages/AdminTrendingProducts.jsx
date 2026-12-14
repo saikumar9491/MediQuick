@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { API_BASE } from '../utils/apiConfig';
+import BrandLoader from '../components/common/BrandLoader';
 import { TrendingUp, Plus, Trash2, Search, ArrowLeft } from 'lucide-react';
 
 const AdminTrendingProducts = ({ embedded }) => {
@@ -58,9 +59,7 @@ const AdminTrendingProducts = ({ embedded }) => {
     return embedded ? (
       <div className="p-12 text-center text-xs font-black text-slate-400 uppercase tracking-widest animate-pulse">Loading Trending Panel...</div>
     ) : (
-      <div className="min-h-screen pt-20 flex items-center justify-center bg-[#fdfdfd]">
-        <div className="animate-spin text-4xl text-blue-600">📈</div>
-      </div>
+      <BrandLoader fullScreen={false} message="Loading Trending Products..." />
     );
   }
 

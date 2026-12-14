@@ -164,7 +164,7 @@ const PageManagementAdmin = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/70 shadow-xs">
         <div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Layout className="text-[#00a2a4]" size={22} />
+            <Layout className="text-[#0057FF]" size={22} />
             Page Content & Trust Management
           </h1>
           <p className="text-xs text-slate-400 font-medium mt-1">Manage headlines, page statuses, trust claims, and doctor verifications</p>
@@ -177,7 +177,7 @@ const PageManagementAdmin = () => {
           rel="noreferrer"
           className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-full transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
-          <Eye size={16} className="text-[#00a2a4]" />
+          <Eye size={16} className="text-[#0057FF]" />
           <span>Preview Live Route ({pageMeta[activeTab].route})</span>
           <ExternalLink size={13} className="text-slate-400" />
         </a>
@@ -208,7 +208,7 @@ const PageManagementAdmin = () => {
 
       {loading ? (
         <div className="bg-white border border-slate-100 rounded-3xl p-12 text-center animate-pulse">
-          <Loader2 size={32} className="mx-auto text-[#00a2a4] animate-spin mb-3" />
+          <Loader2 size={32} className="mx-auto text-[#0057FF] animate-spin mb-3" />
           <p className="text-xs text-slate-400 font-semibold">Loading page configurations...</p>
         </div>
       ) : (
@@ -245,7 +245,7 @@ const PageManagementAdmin = () => {
                 required
                 value={currentContent.heroHeadline || ''}
                 onChange={(e) => setCurrentContent({ ...currentContent, heroHeadline: e.target.value })}
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#00a2a4]"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0057FF]"
               />
             </div>
 
@@ -256,7 +256,7 @@ const PageManagementAdmin = () => {
                 required
                 value={currentContent.heroSubtext || ''}
                 onChange={(e) => setCurrentContent({ ...currentContent, heroSubtext: e.target.value })}
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#00a2a4]"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0057FF]"
               />
             </div>
           </div>
@@ -275,7 +275,7 @@ const PageManagementAdmin = () => {
                 <button
                   type="button"
                   onClick={addTrustClaim}
-                  className="px-3.5 py-1.5 bg-[#00a2a4]/10 text-[#00a2a4] hover:bg-[#00a2a4]/20 rounded-full text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#0057FF]/10 text-[#0057FF] hover:bg-[#0057FF]/20 rounded-full text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
                 >
                   <Plus size={14} /> Add Claim
                 </button>
@@ -420,7 +420,7 @@ const PageManagementAdmin = () => {
           {currentContent.auditLog && currentContent.auditLog.length > 0 && (
             <div className="bg-white border border-slate-200/70 rounded-3xl p-6 shadow-xs">
               <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                <History size={14} className="text-[#00a2a4]" /> Change History Log
+                <History size={14} className="text-[#0057FF]" /> Change History Log
               </h4>
 
               <div className="space-y-2 max-h-36 overflow-y-auto">
@@ -438,7 +438,7 @@ const PageManagementAdmin = () => {
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-4 bg-slate-900 hover:bg-[#00a2a4] text-white rounded-full text-xs font-bold transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+            className="w-full py-4 bg-slate-900 hover:bg-[#0057FF] text-white rounded-full text-xs font-bold transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 active:scale-98"
           >
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
             <span>Save Live Changes to {pageMeta[activeTab].label}</span>

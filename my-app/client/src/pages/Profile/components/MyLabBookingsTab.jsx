@@ -81,7 +81,7 @@ const MyLabBookingsTab = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <Loader2 className="animate-spin text-[#00a2a4] w-8 h-8" />
+        <Loader2 className="animate-spin text-[#0057FF] w-8 h-8" />
       </div>
     );
   }

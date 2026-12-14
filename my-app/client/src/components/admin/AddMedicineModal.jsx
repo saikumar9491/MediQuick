@@ -113,7 +113,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
               type="text"
               value={formData.name}
               required
-              className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold uppercase italic tracking-tight outline-none transition focus:border-[#00a2a4]"
+              className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold uppercase italic tracking-tight outline-none transition focus:border-[#0057FF]"
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             />
           </div>
@@ -127,7 +127,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
                 type="number"
                 value={formData.price}
                 required
-                className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold outline-none transition focus:border-[#00a2a4]"
+                className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold outline-none transition focus:border-[#0057FF]"
                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
               />
             </div>
@@ -140,7 +140,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
                 type="text"
                 value={formData.brand}
                 required
-                className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold uppercase tracking-tight outline-none transition focus:border-[#00a2a4]"
+                className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold uppercase tracking-tight outline-none transition focus:border-[#0057FF]"
                 onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
               />
             </div>
@@ -152,7 +152,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
               Category Classification
             </label>
             <div 
-              className="w-full rounded-md border border-slate-200 bg-white p-3 text-sm font-bold outline-none transition cursor-pointer flex items-center justify-between hover:border-[#00a2a4]"
+              className="w-full rounded-md border border-slate-200 bg-white p-3 text-sm font-bold outline-none transition cursor-pointer flex items-center justify-between hover:border-[#0057FF]"
               onClick={() => {
                 setShowCategoryDropdown(!showCategoryDropdown);
                 setShowSubCategoryDropdown(false);
@@ -167,7 +167,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
                 {categories.map(catObj => (
                   <div
                     key={catObj._id}
-                    className="px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-teal-50 hover:text-[#00a2a4] cursor-pointer transition-colors"
+                    className="px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-[#0057FF] cursor-pointer transition-colors"
                     onClick={() => {
                       setFormData({ 
                         ...formData, 
@@ -190,7 +190,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
               Sub-Category (Optional)
             </label>
             <div 
-              className="w-full rounded-md border border-slate-200 bg-white p-3 text-sm font-bold outline-none transition cursor-pointer flex items-center justify-between hover:border-[#00a2a4]"
+              className="w-full rounded-md border border-slate-200 bg-white p-3 text-sm font-bold outline-none transition cursor-pointer flex items-center justify-between hover:border-[#0057FF]"
               onClick={() => {
                 setShowSubCategoryDropdown(!showSubCategoryDropdown);
                 setShowCategoryDropdown(false);
@@ -221,7 +221,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
                 {categories.find(c => c.name === formData.category)?.subOptions?.map(sub => (
                   <div
                     key={sub}
-                    className="px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-teal-50 hover:text-[#00a2a4] cursor-pointer transition-colors"
+                    className="px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-[#0057FF] cursor-pointer transition-colors"
                     onClick={() => {
                       setFormData({ ...formData, subCategory: sub });
                       setShowSubCategoryDropdown(false);
@@ -242,19 +242,19 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
               type="text"
               value={formData.image}
               placeholder="https://..."
-              className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold outline-none transition focus:border-[#00a2a4]"
+              className="w-full rounded-md border border-slate-200 p-3 text-sm font-bold outline-none transition focus:border-[#0057FF]"
               onChange={(e) => setFormData({ ...formData, image: e.target.value })}
             />
           </div>
 
-          <label className="group flex cursor-pointer items-start gap-3 rounded-md border border-dashed border-slate-300 bg-slate-50 p-3 transition-colors hover:bg-teal-50">
+          <label className="group flex cursor-pointer items-start gap-3 rounded-md border border-dashed border-slate-300 bg-slate-50 p-3 transition-colors hover:bg-blue-50">
             <input
               type="checkbox"
               checked={formData.needsRx}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#00a2a4]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0057FF]"
               onChange={(e) => setFormData({ ...formData, needsRx: e.target.checked })}
             />
-            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-slate-500 transition-colors group-hover:text-[#00a2a4]">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-slate-500 transition-colors group-hover:text-[#0057FF]">
               Requires Rx Protocol (Amritsar Hub Safety)
             </span>
           </label>
@@ -305,7 +305,7 @@ const AddMedicineModal = ({ isOpen, onClose, onAdd, initialData }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-[#00a2a4] px-4 py-3.5 sm:py-4 text-xs sm:text-sm font-black uppercase italic tracking-[2px] text-white shadow-lg transition-all hover:bg-[#008284] hover:shadow-xl active:scale-[0.98] disabled:bg-gray-400"
+            className="w-full rounded-md bg-[#0057FF] px-4 py-3.5 sm:py-4 text-xs sm:text-sm font-black uppercase italic tracking-[2px] text-white shadow-lg transition-all hover:bg-[#008284] hover:shadow-xl active:scale-[0.98] disabled:bg-gray-400"
           >
             {loading
               ? 'Establishing Hub Link...'

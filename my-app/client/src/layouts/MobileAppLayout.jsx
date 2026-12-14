@@ -12,8 +12,8 @@ const MobileAppLayout = () => {
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
 
   // Immersive screens where the bottom tab bar or header should be hidden
-  const hideHeaderRoutes = ['/verify-otp', '/reset-password', '/checkout', '/order-confirmation', '/categories'];
-  const hideBottomBarRoutes = ['/verify-otp', '/reset-password', '/checkout', '/order-confirmation', '/categories'];
+  const hideHeaderRoutes = ['/verify-otp', '/reset-password', '/checkout', '/order-confirmation', '/categories', '/login', '/signup', '/forgot-password'];
+  const hideBottomBarRoutes = ['/verify-otp', '/reset-password', '/checkout', '/order-confirmation', '/categories', '/login', '/signup', '/forgot-password'];
 
   const shouldHideHeader = hideHeaderRoutes.some(r => currentPath.startsWith(r));
   const shouldHideBottomBar = hideBottomBarRoutes.some(r => currentPath.startsWith(r)) || isKeyboardOpen;
@@ -110,7 +110,7 @@ const MobileAppLayout = () => {
           : isHomePage
             ? 'pt-28'
             : 'pt-14'
-      } ${shouldHideBottomBar ? '' : 'pb-16'}`}>
+      } ${shouldHideBottomBar ? '' : 'pb-20'}`}>
         <Outlet context={{ isSearchExpanded, setIsSearchExpanded, shouldHideBottomBar }} />
       </main>
 

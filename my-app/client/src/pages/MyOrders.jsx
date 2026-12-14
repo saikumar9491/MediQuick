@@ -90,7 +90,7 @@ const MyOrders = () => {
               display: flex; 
               justify-content: space-between; 
               align-items: center; 
-              border-bottom: 4px solid #00a2a4; 
+              border-bottom: 4px solid #0057FF; 
               padding-bottom: 20px;
               margin-bottom: 40px;
             }
@@ -99,7 +99,7 @@ const MyOrders = () => {
               font-weight: 900; 
               letter-spacing: -1px;
             }
-            .logo span { color: #00a2a4; }
+            .logo span { color: #0057FF; }
             .invoice-title { 
               text-align: right; 
               font-size: 32px; 
@@ -233,9 +233,9 @@ const MyOrders = () => {
     return (
       <div className="min-h-screen bg-[#f8fafc] pt-28 flex flex-col items-center justify-center px-4">
         <div className="relative">
-          <Loader2 size={48} className="text-[#00a2a4] animate-spin" />
+          <Loader2 size={48} className="text-[#0057FF] animate-spin" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="h-2 w-2 bg-[#00a2a4] rounded-full" />
+            <div className="h-2 w-2 bg-[#0057FF] rounded-full" />
           </div>
         </div>
         <p className="mt-6 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 animate-pulse">
@@ -255,11 +255,11 @@ const MyOrders = () => {
             animate={{ opacity: 1, x: 0 }}
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="h-[2px] w-8 bg-[#00a2a4]" />
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#00a2a4]">Patient Portal</span>
+              <div className="h-[2px] w-8 bg-[#0057FF]" />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#0057FF]">Patient Portal</span>
             </div>
             <h1 className="text-4xl font-black text-slate-900 uppercase italic tracking-tighter leading-tight">
-              My <span className="text-[#00a2a4]">Shipments</span>
+              My <span className="text-[#0057FF]">Shipments</span>
             </h1>
             <p className="mt-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
               {orders.length} Verified Hub Records Found
@@ -272,7 +272,7 @@ const MyOrders = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('/')}
-            className="group flex items-center gap-3 bg-slate-900 px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white shadow-xl shadow-slate-200 transition-all hover:bg-[#00a2a4]"
+            className="group flex items-center gap-3 bg-slate-900 px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white shadow-xl shadow-slate-200 transition-all hover:bg-[#0057FF]"
           >
             <RefreshCcw size={14} className="group-hover:rotate-180 transition-transform duration-500" />
             New Order
@@ -294,7 +294,7 @@ const MyOrders = () => {
             </p>
             <button
               onClick={() => navigate('/')}
-              className="mt-10 flex items-center gap-3 rounded-2xl bg-slate-900 px-8 py-4 text-[10px] font-black uppercase tracking-widest text-white transition-all hover:bg-[#00a2a4]"
+              className="mt-10 flex items-center gap-3 rounded-2xl bg-slate-900 px-8 py-4 text-[10px] font-black uppercase tracking-widest text-white transition-all hover:bg-[#0057FF]"
             >
               Shop Medicines <ArrowRight size={14} />
             </button>
@@ -313,7 +313,7 @@ const MyOrders = () => {
                     transition={{ delay: idx * 0.1 }}
                     className="group relative overflow-hidden rounded-[2.5rem] bg-white border border-white shadow-2xl shadow-slate-200/60"
                   >
-                    <div className={`absolute top-0 left-0 h-1 w-full ${order.status === 'Delivered' ? 'bg-green-500' : 'bg-[#00a2a4]'}`} />
+                    <div className={`absolute top-0 left-0 h-1 w-full ${order.status === 'Delivered' ? 'bg-green-500' : 'bg-[#0057FF]'}`} />
                     
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 p-8 sm:p-10 border-b border-slate-50">
                       <div className="flex flex-wrap gap-10">
@@ -340,7 +340,7 @@ const MyOrders = () => {
                             <CreditCard size={12} className="text-slate-400" />
                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Bill</p>
                           </div>
-                          <p className="text-sm font-black text-[#00a2a4] tracking-tighter">₹{order.totalAmount}</p>
+                          <p className="text-sm font-black text-[#0057FF] tracking-tighter">₹{order.totalAmount}</p>
                         </div>
                       </div>
 
@@ -348,7 +348,7 @@ const MyOrders = () => {
                         <span className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border ${
                           order.status === 'Delivered' 
                           ? 'bg-green-50 text-green-600 border-green-100' 
-                          : 'bg-teal-50 text-[#00a2a4] border-teal-100'
+                          : 'bg-blue-50 text-[#0057FF] border-blue-100'
                         }`}>
                           {order.status || 'Confirmed'}
                         </span>
@@ -365,7 +365,7 @@ const MyOrders = () => {
                           initial={{ width: 0 }}
                           animate={{ width: `${(currentIdx / (statusSteps.length - 1)) * 100}%` }}
                           transition={{ duration: 1.5, ease: "easeOut" }}
-                          className={`absolute top-[22px] left-0 h-[2px] transition-colors duration-500 ${order.status === 'Delivered' ? 'bg-green-500' : 'bg-[#00a2a4]'}`} 
+                          className={`absolute top-[22px] left-0 h-[2px] transition-colors duration-500 ${order.status === 'Delivered' ? 'bg-green-500' : 'bg-[#0057FF]'}`} 
                         />
 
                         <div className="relative flex justify-between">
@@ -379,11 +379,11 @@ const MyOrders = () => {
                                 <motion.div 
                                   initial={false}
                                   animate={{
-                                    backgroundColor: isPast || isCurrent ? (order.status === 'Delivered' ? '#22c55e' : '#00a2a4') : '#ffffff',
-                                    borderColor: isPast || isCurrent ? (order.status === 'Delivered' ? '#22c55e' : '#00a2a4') : '#e2e8f0',
+                                    backgroundColor: isPast || isCurrent ? (order.status === 'Delivered' ? '#22c55e' : '#0057FF') : '#ffffff',
+                                    borderColor: isPast || isCurrent ? (order.status === 'Delivered' ? '#22c55e' : '#0057FF') : '#e2e8f0',
                                     color: isPast || isCurrent ? '#ffffff' : '#94a3b8'
                                   }}
-                                  className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all duration-500 ${isCurrent ? 'shadow-lg shadow-teal-100 ring-4 ring-white' : ''}`}
+                                  className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all duration-500 ${isCurrent ? 'shadow-lg shadow-blue-100 ring-4 ring-white' : ''}`}
                                 >
                                   {isPast ? <CheckCircle2 size={18} strokeWidth={3} /> : <StepIcon size={18} strokeWidth={2.5} />}
                                 </motion.div>
@@ -392,7 +392,7 @@ const MyOrders = () => {
                                     {step.label}
                                   </span>
                                   {isCurrent && (
-                                    <span className="text-[8px] font-bold text-[#00a2a4] uppercase tracking-widest animate-pulse">Current Phase</span>
+                                    <span className="text-[8px] font-bold text-[#0057FF] uppercase tracking-widest animate-pulse">Current Phase</span>
                                   )}
                                 </div>
                               </div>
@@ -404,7 +404,7 @@ const MyOrders = () => {
 
                     <div className="p-8 sm:p-10 space-y-8">
                       <div className="flex items-center gap-2 mb-2">
-                        <Box size={14} className="text-[#00a2a4]" />
+                        <Box size={14} className="text-[#0057FF]" />
                         <h3 className="text-[10px] font-black text-slate-900 uppercase tracking-widest">Inventory Manifest</h3>
                       </div>
                       
@@ -412,7 +412,7 @@ const MyOrders = () => {
                         {order.items.map((item) => (
                           <div 
                             key={item.productId?._id || item._id}
-                            className="flex items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#00a2a4] transition-colors"
+                            className="flex items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#0057FF] transition-colors"
                           >
                             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white p-2 border border-slate-200 shadow-sm">
                               <img
@@ -428,12 +428,12 @@ const MyOrders = () => {
                               <div className="mt-1 flex items-center gap-4">
                                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Qty: {item.quantity}</span>
                                 <span className="h-1 w-1 rounded-full bg-slate-200" />
-                                <span className="text-[10px] font-black text-[#00a2a4]">₹{item.price}</span>
+                                <span className="text-[10px] font-black text-[#0057FF]">₹{item.price}</span>
                               </div>
                             </div>
                             <button
                               onClick={() => navigate(`/product/${item.productId?._id || item._id}`)}
-                              className="h-10 w-10 flex items-center justify-center rounded-full text-slate-400 hover:text-[#00a2a4] hover:bg-white transition-all shadow-sm"
+                              className="h-10 w-10 flex items-center justify-center rounded-full text-slate-400 hover:text-[#0057FF] hover:bg-white transition-all shadow-sm"
                             >
                               <RefreshCcw size={16} />
                             </button>
@@ -444,12 +444,12 @@ const MyOrders = () => {
 
                     <div className="px-8 py-6 sm:px-10 bg-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <ShieldCheck size={16} className="text-teal-400" />
+                        <ShieldCheck size={16} className="text-blue-400" />
                         <p className="text-[9px] font-black text-white/60 uppercase tracking-widest">Certified Amritsar Hub Delivery • AES-256 Encrypted</p>
                       </div>
                       <button 
                         onClick={() => handleDownloadPDF(order)}
-                        className="flex items-center gap-2 text-[10px] font-black text-teal-400 uppercase tracking-[0.2em] hover:text-white transition-colors"
+                        className="flex items-center gap-2 text-[10px] font-black text-blue-400 uppercase tracking-[0.2em] hover:text-white transition-colors"
                       >
                         <FileText size={14} />
                         Download PDF Invoice

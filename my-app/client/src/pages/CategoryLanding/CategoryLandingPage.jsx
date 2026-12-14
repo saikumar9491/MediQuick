@@ -339,7 +339,7 @@ const CategoryLandingPage = ({
                 type="checkbox"
                 checked={inStockOnly}
                 onChange={(e) => setInStockOnly(e.target.checked)}
-                className="w-4 h-4 rounded text-[#4A6B49] focus:ring-[#4A6B49] cursor-pointer"
+                className="w-4 h-4 rounded accent-green-600 text-green-600 focus:ring-green-600 cursor-pointer"
               />
             </label>
           </aside>

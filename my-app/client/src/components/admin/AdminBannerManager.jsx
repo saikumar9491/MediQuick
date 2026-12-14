@@ -9,7 +9,7 @@ const THEME_COLORS = [
   'bg-gradient-to-r from-orange-500 to-orange-700',
   'bg-gradient-to-r from-pink-500 to-pink-700',
   'bg-gradient-to-r from-indigo-500 to-indigo-700',
-  'bg-gradient-to-r from-teal-500 to-teal-700',
+  'bg-gradient-to-r from-blue-500 to-blue-700',
   'bg-gradient-to-r from-red-500 to-red-700',
   'bg-gradient-to-r from-slate-800 to-slate-900',
   'bg-gradient-to-r from-cyan-500 to-cyan-700',

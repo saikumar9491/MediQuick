@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const settingSchema = new mongoose.Schema({
   storeName: { 
     type: String, 
-    default: 'MediQuick+' 
+    default: 'MediQuick' 
   },
   logo: { 
     type: String, 

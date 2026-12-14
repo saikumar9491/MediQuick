@@ -135,7 +135,7 @@ const WishlistProductCard = ({ item, token, onRemove, onUndo }) => {
               Only {item.countInStock} left
             </span>
           ) : (
-            <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
+            <span className="text-[9px] font-bold text-white bg-green-600 border border-green-600 px-2.5 py-0.5 rounded-full shadow-2xs">
               In Stock
             </span>
           )}
@@ -165,7 +165,7 @@ const WishlistProductCard = ({ item, token, onRemove, onUndo }) => {
           <button
             onClick={handleAddToCart}
             disabled={addingToCart}
-            className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
+            className="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-[0.98] cursor-pointer"
           >
             {addingToCart ? (
               <Loader2 size={13} className="animate-spin" />

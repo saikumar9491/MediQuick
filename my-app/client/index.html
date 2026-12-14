@@ -2,22 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFCC80" />
-    <meta name="description" content="MediQuick+ - Your fastest pharmacy delivery service" />
-    <title>MediQuick+ | Fast Pharmacy Delivery</title>
+    <link rel="icon" type="image/png" href="/logo_icon.png" />
+    <link rel="apple-touch-icon" href="/logo_icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0057FF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="application-name" content="MediQuick" />
+    <meta name="apple-mobile-web-app-title" content="MediQuick" />
+    <meta name="description" content="MediQuick - Your 10-Minute Pharmacy & Health Delivery Service" />
+    <title>MediQuick | 10-Minute Pharmacy & Health Delivery</title>
   </head>
   <body>
     <div id="root">
-      <div style="height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; background: white; font-family: sans-serif;">
-        <div style="display: flex; flex-direction: column; align-items: center;">
-          <div style="width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #2874f0; border-radius: 50%; animation: spin 1s linear infinite;"></div>
-          <p style="margin-top: 20px; font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #ccc; text-transform: uppercase;">Initializing Hub...</p>
+      <div style="height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px;">
+          <div style="position: relative; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center;">
+            <div style="position: absolute; inset: 0; border-radius: 9999px; border: 3px solid rgba(0, 87, 255, 0.14); border-top-color: #0057FF; border-right-color: #38BDF8; animation: mqSpin 1s linear infinite;"></div>
+            <div style="width: 68px; height: 68px; border-radius: 9999px; background: #ffffff; box-shadow: 0 10px 25px rgba(0, 87, 255, 0.15); display: flex; align-items: center; justify-content: center;">
+              <img src="/logo_icon.png" alt="MediQuick Logo" style="width: 42px; height: 42px; object-fit: contain; animation: mqPulse 1.6s ease-in-out infinite;" />
+            </div>
+          </div>
+
+          <h1 style="margin: 18px 0 0; font-size: 26px; font-weight: 900; letter-spacing: 0.08em; color: #0F172A; text-transform: uppercase;">
+            MEDI<span style="color: #0057FF;">QUICK</span>
+          </h1>
+          <p style="margin: 6px 0 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #64748B; text-transform: uppercase;">
+            10-Minute Pharmacy &amp; Health Delivery
+          </p>
+
+          <div style="margin-top: 18px; width: 160px; height: 4px; border-radius: 9999px; background: #DBEAFE; overflow: hidden;">
+            <div style="height: 100%; width: 45%; border-radius: 9999px; background: linear-gradient(90deg, #0057FF, #38BDF8); animation: mqBar 1.2s ease-in-out infinite;"></div>
+          </div>
         </div>
       </div>
       <style>
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes mqSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes mqPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes mqBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
       </style>
     </div>
     <script type="module" src="/src/main.jsx"></script>

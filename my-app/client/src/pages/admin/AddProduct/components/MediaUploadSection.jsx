@@ -113,13 +113,13 @@ const MediaUploadSection = ({ formData, onChange }) => {
               
               {uploading ? (
                 <div className="flex flex-col items-center">
-                  <Loader2 className="w-10 h-10 text-[#00a2a4] animate-spin mb-3" />
+                  <Loader2 className="w-10 h-10 text-[#0057FF] animate-spin mb-3" />
                   <p className="text-sm font-medium text-slate-900">Uploading image...</p>
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
                   <div className="p-4 bg-slate-50 rounded-full text-slate-550 mb-3">
-                    <UploadCloud className="w-8 h-8 text-[#00a2a4]" />
+                    <UploadCloud className="w-8 h-8 text-[#0057FF]" />
                   </div>
                   <p className="text-sm font-bold text-slate-800 mb-1">
                     Click to upload or drag and drop
@@ -160,7 +160,7 @@ const MediaUploadSection = ({ formData, onChange }) => {
                 <button
                   type="button"
                   onClick={handleUrlApply}
-                  className="px-4 py-2 bg-[#00a2a4] hover:bg-[#00898b] text-white rounded-lg text-xs font-bold transition-colors cursor-pointer shadow-xs active:scale-95"
+                  className="px-4 py-2 bg-[#0057FF] hover:bg-[#0046CC] text-white rounded-lg text-xs font-bold transition-colors cursor-pointer shadow-xs active:scale-95"
                 >
                   Apply Link
                 </button>
@@ -224,13 +224,13 @@ const MediaUploadSection = ({ formData, onChange }) => {
                     toast.success('Gallery image added');
                   }
                 }}
-                className="text-[10px] bg-[#00a2a4] hover:bg-[#00898b] text-white px-2 py-1.5 rounded-lg font-bold transition-all w-full text-center shadow-xs cursor-pointer mb-2"
+                className="text-[10px] bg-[#0057FF] hover:bg-[#0046CC] text-white px-2 py-1.5 rounded-lg font-bold transition-all w-full text-center shadow-xs cursor-pointer mb-2"
               >
                 + Add Link
               </button>
               <div className="text-[9px] text-slate-400 font-bold text-center">OR</div>
               
-              <label className="text-[10px] text-center font-bold text-slate-500 hover:text-[#00a2a4] cursor-pointer mt-1.5 underline">
+              <label className="text-[10px] text-center font-bold text-slate-500 hover:text-[#0057FF] cursor-pointer mt-1.5 underline">
                 Upload File
                 <input 
                   type="file"

@@ -40,6 +40,7 @@ import doctorRoutes from './routes/doctorRoutes.js';
 import carePlanRoutes from './routes/carePlanRoutes.js';
 import pageContentRoutes from './routes/pageContentRoutes.js';
 import adminStatsRoutes from './routes/adminStats.js';
+import aiChatRoutes from './routes/aiChatRoutes.js';
 
 // ⚙️ INITIALIZATION
 dotenv.config();
@@ -149,6 +150,7 @@ app.use('/api/doctors', doctorRoutes);
 app.use('/api/care-plan', carePlanRoutes);
 app.use('/api/page-content', pageContentRoutes);
 app.use('/api/admin/stats', adminStatsRoutes);
+app.use('/api/ai-chat', aiChatRoutes);
 
 /**
  * 4. CLOUD HEALTH MONITOR
@@ -226,6 +228,7 @@ app.use((err, req, res, next) => {
 const isVercel = process.env.VERCEL === '1';
 
 if (!isVercel) {
+  connectDB();
   const PORT = process.env.PORT || 5000; 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`--- PROTOCOL START ---`);

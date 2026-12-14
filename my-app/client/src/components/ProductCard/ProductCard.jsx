@@ -174,8 +174,8 @@ const ProductCard = ({
   const cleanName = name ? name.split(' (')[0].split(' - ')[0] : 'Healthcare Product';
 
   // Live stock pill configurations
-  let stockStatusColor = 'bg-[#16A34A]';
-  let stockStatusBg = 'bg-green-50 text-[#16A34A] border-green-200';
+  let stockStatusColor = 'bg-white';
+  let stockStatusBg = 'bg-green-600 text-white border-green-600 shadow-xs';
   let stockStatusText = 'In Stock';
 
   if (isOutOfStock) {
@@ -216,7 +216,7 @@ const ProductCard = ({
         </button>
 
         {/* Stock Status Pill (Right) */}
-        <div className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[8px] sm:text-[10px] font-bold ${stockStatusBg}`}>
+        <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[8px] sm:text-[10px] font-bold ${stockStatusBg}`}>
           <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${stockStatusColor} animate-pulse`} />
           <span>{stockStatusText}</span>
         </div>
@@ -309,7 +309,7 @@ const ProductCard = ({
             </button>
           ) : currentQuantity > 0 ? (
             /* Quantity Modifier counter */
-            <div className="w-full flex items-center justify-between bg-[#0057FF] text-white rounded-xl p-0.5 sm:p-1 shadow-sm" style={{ minHeight: '36px' }}>
+            <div className="w-full flex items-center justify-between bg-red-600 text-white rounded-xl p-0.5 sm:p-1 shadow-sm" style={{ minHeight: '36px' }}>
               <button
                 onClick={handleDecrement}
                 className="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center text-white cursor-pointer transition-colors"
@@ -333,7 +333,7 @@ const ProductCard = ({
             <button
               onClick={handleAdd}
               disabled={addingToCart}
-              className="w-full flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-[#0057FF] hover:bg-[#003BB5] text-white text-[10px] sm:text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-98"
+              className="w-full flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-98"
               style={{ minHeight: '36px' }}
             >
               {addingToCart ? (

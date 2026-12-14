@@ -48,7 +48,7 @@ const LabTestDetailsPage = () => {
         
         <button 
           onClick={() => step === 1 ? navigate('/lab-tests') : setStep(1)}
-          className="mb-8 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-[#00a2a4] transition-colors"
+          className="mb-8 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-[#0057FF] transition-colors"
         >
           <ChevronLeft size={16} /> Back to {step === 1 ? 'Tests' : 'Details'}
         </button>
@@ -62,7 +62,7 @@ const LabTestDetailsPage = () => {
             {/* Header Card */}
             <div className="rounded-[2.5rem] bg-white p-8 shadow-xl shadow-slate-200/50 border border-slate-100">
               <div className="flex flex-col md:flex-row gap-8 items-start">
-                <div className="h-20 w-20 flex shrink-0 items-center justify-center rounded-3xl bg-teal-50 text-[#00a2a4]">
+                <div className="h-20 w-20 flex shrink-0 items-center justify-center rounded-3xl bg-blue-50 text-[#0057FF]">
                   <FlaskConical size={40} />
                 </div>
                 <div className="flex-1">
@@ -90,7 +90,7 @@ const LabTestDetailsPage = () => {
                 </div>
                 <button 
                   onClick={() => setStep(2)}
-                  className="rounded-2xl bg-[#00a2a4] px-10 py-5 text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-teal-100 hover:bg-teal-700 transition-all"
+                  className="rounded-2xl bg-[#0057FF] px-10 py-5 text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-blue-100 hover:bg-blue-700 transition-all"
                 >
                   Book Now
                 </button>
@@ -102,7 +102,7 @@ const LabTestDetailsPage = () => {
               <div className="md:col-span-2 space-y-8">
                 <div className="rounded-[2rem] bg-white p-8 shadow-lg border border-slate-50">
                   <h3 className="mb-6 flex items-center gap-2 text-sm font-black uppercase tracking-widest text-slate-800">
-                    <Info size={18} className="text-[#00a2a4]" /> Parameters Covered ({testDetails.parameters.length})
+                    <Info size={18} className="text-[#0057FF]" /> Parameters Covered ({testDetails.parameters.length})
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {testDetails.parameters.map((param, i) => (
@@ -127,11 +127,11 @@ const LabTestDetailsPage = () => {
                   <h3 className="mb-4 text-xs font-black uppercase tracking-widest">Why MediQuick?</h3>
                   <ul className="space-y-4">
                     <li className="flex items-start gap-3">
-                      <ShieldCheck size={16} className="text-teal-400 shrink-0" />
+                      <ShieldCheck size={16} className="text-blue-400 shrink-0" />
                       <span className="text-[10px] font-bold uppercase">NABL Accredited Partners</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Clock size={16} className="text-teal-400 shrink-0" />
+                      <Clock size={16} className="text-blue-400 shrink-0" />
                       <span className="text-[10px] font-bold uppercase">On-time Sample Pickup</span>
                     </li>
                   </ul>
@@ -146,7 +146,7 @@ const LabTestDetailsPage = () => {
             className="rounded-[2.5rem] bg-white p-8 shadow-2xl border border-slate-100"
           >
             <h2 className="mb-8 text-2xl font-black uppercase italic tracking-tight text-slate-800">
-              Complete Your <span className="text-[#00a2a4]">Booking</span>
+              Complete Your <span className="text-[#0057FF]">Booking</span>
             </h2>
 
             <form onSubmit={handleBooking} className="space-y-8">
@@ -155,14 +155,14 @@ const LabTestDetailsPage = () => {
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Preferred Date</label>
                   <div className="relative">
                     <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                    <input type="date" required className="w-full rounded-xl border border-slate-100 bg-slate-50 py-4 pl-12 pr-4 text-xs font-bold outline-none focus:ring-2 focus:ring-[#00a2a4]" />
+                    <input type="date" required className="w-full rounded-xl border border-slate-100 bg-slate-50 py-4 pl-12 pr-4 text-xs font-bold outline-none focus:ring-2 focus:ring-[#0057FF]" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Collection Address</label>
                   <div className="relative">
                     <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                    <input type="text" placeholder="House no, Street, Landmark" required className="w-full rounded-xl border border-slate-100 bg-slate-50 py-4 pl-12 pr-4 text-xs font-bold outline-none focus:ring-2 focus:ring-[#00a2a4]" />
+                    <input type="text" placeholder="House no, Street, Landmark" required className="w-full rounded-xl border border-slate-100 bg-slate-50 py-4 pl-12 pr-4 text-xs font-bold outline-none focus:ring-2 focus:ring-[#0057FF]" />
                   </div>
                 </div>
               </div>
@@ -171,21 +171,21 @@ const LabTestDetailsPage = () => {
                 <Upload className="mx-auto mb-2 text-slate-300" size={32} />
                 <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Upload Prescription (Optional)</p>
                 <input type="file" className="hidden" id="file-upload" />
-                <label htmlFor="file-upload" className="mt-4 inline-block cursor-pointer rounded-lg bg-slate-50 px-6 py-2 text-[9px] font-black uppercase tracking-widest text-slate-600 hover:bg-[#00a2a4] hover:text-white transition-all">
+                <label htmlFor="file-upload" className="mt-4 inline-block cursor-pointer rounded-lg bg-slate-50 px-6 py-2 text-[9px] font-black uppercase tracking-widest text-slate-600 hover:bg-[#0057FF] hover:text-white transition-all">
                   Choose File
                 </label>
               </div>
 
-              <div className="rounded-2xl bg-teal-50 p-6">
+              <div className="rounded-2xl bg-blue-50 p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <CreditCard className="text-[#00a2a4]" size={20} />
+                    <CreditCard className="text-[#0057FF]" size={20} />
                     <div>
                       <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-800">Total Amount</h4>
-                      <p className="text-lg font-black text-[#00a2a4]">₹{testDetails.price}</p>
+                      <p className="text-lg font-black text-[#0057FF]">₹{testDetails.price}</p>
                     </div>
                   </div>
-                  <button type="submit" className="rounded-xl bg-[#00a2a4] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl hover:bg-teal-700 transition-all">
+                  <button type="submit" className="rounded-xl bg-[#0057FF] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl hover:bg-blue-700 transition-all">
                     Proceed to Payment
                   </button>
                 </div>

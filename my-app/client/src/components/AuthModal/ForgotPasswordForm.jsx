@@ -33,7 +33,7 @@ const ForgotPasswordForm = () => {
   if (success) {
     return (
       <div className="w-full flex flex-col items-center text-center" style={{ paddingTop: '20px' }}>
-        <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, #00a2a4, #007b7d)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px', boxShadow: '0 8px 30px rgba(0,162,164,0.4)' }}>
+        <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, #0057FF, #0046CC)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px', boxShadow: '0 8px 30px rgba(0, 87, 255,0.4)' }}>
           <CheckCircle2 size={36} color="white" />
         </div>
         <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em' }}>Check your inbox!</h2>
@@ -46,13 +46,13 @@ const ForgotPasswordForm = () => {
             marginTop: '28px',
             padding: '13px 28px',
             borderRadius: '14px',
-            background: 'linear-gradient(135deg, #00a2a4, #007b7d)',
+            background: 'linear-gradient(135deg, #0057FF, #0046CC)',
             color: 'white',
             fontWeight: 800,
             fontSize: '14px',
             border: 'none',
             cursor: 'pointer',
-            boxShadow: '0 4px 20px rgba(0,162,164,0.4)',
+            boxShadow: '0 4px 20px rgba(0, 87, 255,0.4)',
           }}
         >
           Back to Login
@@ -72,13 +72,13 @@ const ForgotPasswordForm = () => {
         >
           <ArrowLeft size={15} /> Back to login
         </button>
-        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-4" style={{ background: 'rgba(0,162,164,0.08)', border: '1px solid rgba(0,162,164,0.15)', display: 'flex' }}>
-          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00a2a4', display: 'inline-block' }} />
-          <span style={{ fontSize: '11px', fontWeight: 700, color: '#00a2a4', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Password Reset</span>
+        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-4" style={{ background: 'rgba(0, 87, 255,0.08)', border: '1px solid rgba(0, 87, 255,0.15)', display: 'flex' }}>
+          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#0057FF', display: 'inline-block' }} />
+          <span style={{ fontSize: '11px', fontWeight: 700, color: '#0057FF', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Password Reset</span>
         </div>
         <h2 style={{ fontSize: '26px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
           Forgot your<br />
-          <span style={{ color: '#00a2a4' }}>password?</span>
+          <span style={{ color: '#0057FF' }}>password?</span>
         </h2>
         <p style={{ fontSize: '13px', color: '#6b7280', marginTop: '8px', lineHeight: 1.6 }}>
           No worries! Enter your email and we'll send you a secure reset link instantly.
@@ -120,7 +120,7 @@ const ForgotPasswordForm = () => {
                 transition: 'all 0.2s',
                 boxSizing: 'border-box',
               }}
-              onFocus={e => { e.target.style.border = '1.5px solid #00a2a4'; e.target.style.background = 'white'; e.target.style.boxShadow = '0 0 0 3px rgba(0,162,164,0.1)'; }}
+              onFocus={e => { e.target.style.border = '1.5px solid #0057FF'; e.target.style.background = 'white'; e.target.style.boxShadow = '0 0 0 3px rgba(0, 87, 255,0.1)'; }}
               onBlur={e => { e.target.style.border = '1.5px solid #e5e7eb'; e.target.style.background = '#f9fafb'; e.target.style.boxShadow = 'none'; }}
             />
           </div>
@@ -134,13 +134,13 @@ const ForgotPasswordForm = () => {
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             padding: '14px',
             borderRadius: '14px',
-            background: (loading || !email) ? '#9ca3af' : 'linear-gradient(135deg, #00a2a4, #007b7d)',
+            background: (loading || !email) ? '#9ca3af' : 'linear-gradient(135deg, #0057FF, #0046CC)',
             color: 'white',
             fontWeight: 800,
             fontSize: '14px',
             border: 'none',
             cursor: (loading || !email) ? 'not-allowed' : 'pointer',
-            boxShadow: (loading || !email) ? 'none' : '0 4px 20px rgba(0,162,164,0.4)',
+            boxShadow: (loading || !email) ? 'none' : '0 4px 20px rgba(0, 87, 255,0.4)',
             transition: 'all 0.2s',
             marginTop: '8px',
           }}

@@ -1,0 +1,25 @@
+{
+  "short_name": "MediQuick",
+  "name": "MediQuick - 10 Min Medicine Delivery",
+  "description": "Fastest healthcare & medicine delivery in minutes. Order medicines, consult doctors, and book lab tests.",
+  "icons": [
+    {
+      "src": "/logo_icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0057FF",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["health", "shopping", "medical"]
+}

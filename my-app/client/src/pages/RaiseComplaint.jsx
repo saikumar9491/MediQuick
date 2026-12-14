@@ -272,7 +272,7 @@ const RaiseComplaint = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 bg-[#00a2a4] hover:bg-[#00898b] active:scale-95 transition-all text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#00a2a4]/10 disabled:opacity-50"
+                className="w-full py-3 bg-[#0057FF] hover:bg-[#0046CC] active:scale-95 transition-all text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#0057FF]/10 disabled:opacity-50"
               >
                 {submitting ? (
                   <>

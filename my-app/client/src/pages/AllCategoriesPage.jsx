@@ -75,11 +75,11 @@ const AllCategoriesPage = () => {
 
         {/* Compact Hero Banner */}
         <section className="mb-8 overflow-hidden rounded-[24px] shadow-[0_15px_35px_rgba(0,0,0,0.05)] border border-slate-100 relative">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0,162,164,0.12)_0%,transparent_100%),linear-gradient(135deg,#0a1525_0%,#032d2e_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(0, 87, 255,0.12)_0%,transparent_100%),linear-gradient(135deg,#0a1525_0%,#032d2e_100%)]" />
           
           <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-xl">
-              <span className="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00a2a4]/20 border border-[#00a2a4]/30 text-[9px] font-black uppercase tracking-[0.2em] text-[#00d4d6]">
+              <span className="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0057FF]/20 border border-[#0057FF]/30 text-[9px] font-black uppercase tracking-[0.2em] text-[#00d4d6]">
                 <Layers size={12} className="text-[#00d4d6]" /> Complete Department Directory
               </span>
 
@@ -125,7 +125,7 @@ const AllCategoriesPage = () => {
                 onClick={() => setSelectedCategoryNav(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer flex-shrink-0 ${
                   selectedCategoryNav === cat
-                    ? 'bg-[#00a2a4] text-white shadow-md'
+                    ? 'bg-[#0057FF] text-white shadow-md'
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -157,7 +157,7 @@ const AllCategoriesPage = () => {
                 {/* Department Header */}
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200/70">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#00a2a4]/10 text-[#00a2a4] flex items-center justify-center font-bold">
+                    <div className="w-9 h-9 rounded-xl bg-[#0057FF]/10 text-[#0057FF] flex items-center justify-center font-bold">
                       <ShoppingBag size={18} />
                     </div>
                     <div>
@@ -170,7 +170,7 @@ const AllCategoriesPage = () => {
 
                   <button
                     onClick={() => navigate(`/medicines?category=${encodeURIComponent(catName)}`)}
-                    className="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-[#00a2a4] text-slate-700 hover:text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                   >
                     <span>View All {catName}</span>
                     <ArrowRight size={13} />
@@ -182,14 +182,14 @@ const AllCategoriesPage = () => {
                   <>
                     <button
                       onClick={() => scroll(catName, 'left')}
-                      className="absolute left-[-16px] top-[55%] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white text-slate-800 shadow-lg border border-slate-200 flex items-center justify-center hover:bg-[#00a2a4] hover:text-white transition-all cursor-pointer"
+                      className="absolute left-[-16px] top-[55%] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white text-slate-800 shadow-lg border border-slate-200 flex items-center justify-center hover:bg-[#0057FF] hover:text-white transition-all cursor-pointer"
                       title="Scroll Left"
                     >
                       <ChevronLeft size={18} />
                     </button>
                     <button
                       onClick={() => scroll(catName, 'right')}
-                      className="absolute right-[-16px] top-[55%] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white text-slate-800 shadow-lg border border-slate-200 flex items-center justify-center hover:bg-[#00a2a4] hover:text-white transition-all cursor-pointer"
+                      className="absolute right-[-16px] top-[55%] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white text-slate-800 shadow-lg border border-slate-200 flex items-center justify-center hover:bg-[#0057FF] hover:text-white transition-all cursor-pointer"
                       title="Scroll Right"
                     >
                       <ChevronRight size={18} />

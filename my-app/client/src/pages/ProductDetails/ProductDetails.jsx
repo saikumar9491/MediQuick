@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { API_BASE } from '../../utils/apiConfig';
 import toast from 'react-hot-toast';
+import BrandLoader from '../../components/common/BrandLoader';
 
 // Subcomponents imports
 import { ImageGallery } from './components/ImageGallery';
@@ -217,12 +218,7 @@ const ProductDetails = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white">
-        <div className="w-8 h-8 border-2 border-slate-800 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-slate-400">Loading Pharmaceutical Profile...</p>
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Medicine Details..." />;
   }
 
   if (!medicine) {

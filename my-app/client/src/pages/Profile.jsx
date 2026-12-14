@@ -180,7 +180,7 @@ const Profile = () => {
   if (loading)
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white">
-        <div className="w-12 h-12 border-4 border-[#00a2a4] border-t-transparent rounded-full animate-spin mb-4"></div>
+        <div className="w-12 h-12 border-4 border-[#0057FF] border-t-transparent rounded-full animate-spin mb-4"></div>
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Loading Secure Health Profile...</p>
       </div>
     );
@@ -202,10 +202,10 @@ const Profile = () => {
           <div className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm sticky top-28">
             <div className="flex flex-col items-center mb-10">
               <div className="relative group">
-                <div className="w-24 h-24 rounded-3xl bg-slate-50 flex items-center justify-center text-4xl font-black text-[#00a2a4] border-2 border-slate-100 mb-4 overflow-hidden group-hover:scale-105 transition-transform duration-500 shadow-xl shadow-teal-50">
+                <div className="w-24 h-24 rounded-3xl bg-slate-50 flex items-center justify-center text-4xl font-black text-[#0057FF] border-2 border-slate-100 mb-4 overflow-hidden group-hover:scale-105 transition-transform duration-500 shadow-xl shadow-blue-50">
                   {user?.image ? <img src={user.image} className="w-full h-full object-cover" /> : (user?.name?.charAt(0).toUpperCase() || '?')}
                 </div>
-                <div className="absolute -bottom-1 -right-1 bg-white p-1.5 rounded-xl shadow-lg border border-slate-100 text-[#00a2a4]">
+                <div className="absolute -bottom-1 -right-1 bg-white p-1.5 rounded-xl shadow-lg border border-slate-100 text-[#0057FF]">
                   <ShieldCheck size={16} fill="currentColor" fillOpacity={0.1} />
                 </div>
               </div>
@@ -224,8 +224,8 @@ const Profile = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-[12px] font-bold uppercase tracking-widest transition-all ${
                     activeTab === tab.id 
-                    ? 'bg-[#00a2a4] text-white shadow-lg shadow-teal-100' 
-                    : 'text-slate-500 hover:bg-slate-50 hover:text-[#00a2a4]'
+                    ? 'bg-[#0057FF] text-white shadow-lg shadow-blue-100' 
+                    : 'text-slate-500 hover:bg-slate-50 hover:text-[#0057FF]'
                   }`}
                 >
                   <tab.icon size={18} strokeWidth={activeTab === tab.id ? 3 : 2} />
@@ -251,7 +251,7 @@ const Profile = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${
                 activeTab === tab.id 
-                ? 'bg-[#00a2a4] text-white shadow-md shadow-teal-100' 
+                ? 'bg-[#0057FF] text-white shadow-md shadow-blue-100' 
                 : 'bg-white text-slate-500 border border-slate-100'
               }`}
             >
@@ -300,7 +300,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
     <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div>
         <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tighter uppercase italic leading-none text-left">
-          Welcome back, <span className="text-[#00a2a4]">{user?.name?.split(' ')[0]}</span>
+          Welcome back, <span className="text-[#0057FF]">{user?.name?.split(' ')[0]}</span>
         </h1>
         <p className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em] mt-3">
           Your Health Hub is Synced & Secure
@@ -315,7 +315,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
           ))}
         </div>
         <p className="text-[9px] font-black text-slate-500 uppercase tracking-tight">
-          Join <span className="text-[#00a2a4]">12k+</span> Active Members
+          Join <span className="text-[#0057FF]">12k+</span> Active Members
         </p>
       </div>
     </header>
@@ -332,7 +332,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
           className="bg-white p-6 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-xl transition-all cursor-pointer group"
         >
           <div className={`w-12 h-12 rounded-2xl mb-4 flex items-center justify-center transition-colors ${
-            stat.color === 'teal' ? 'bg-teal-50 text-teal-600' : 
+            stat.color === 'teal' ? 'bg-blue-50 text-blue-600' : 
             stat.color === 'orange' ? 'bg-orange-50 text-orange-600' : 'bg-pink-50 text-pink-600'
           }`}>
             <stat.icon size={24} />
@@ -348,10 +348,10 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
       <div className="bg-white rounded-3xl sm:rounded-[40px] border border-slate-100 p-5 sm:p-8 shadow-sm">
         <div className="flex justify-between items-center mb-6 sm:mb-8">
           <h3 className="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-            <ClipboardList className="text-[#00a2a4]" size={16} />
+            <ClipboardList className="text-[#0057FF]" size={16} />
             Recent Activity
           </h3>
-          <button onClick={() => navigate('/my-orders')} className="text-[10px] font-black text-[#00a2a4] uppercase tracking-widest hover:underline">View All</button>
+          <button onClick={() => navigate('/my-orders')} className="text-[10px] font-black text-red-600 hover:text-red-700 uppercase tracking-widest hover:underline">View All</button>
         </div>
         <div className="space-y-4">
           {orders.length > 0 ? orders.slice(0, 3).map((order) => (
@@ -363,7 +363,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
                 <p className="text-xs font-bold text-slate-800">Order #{order._id.slice(-6).toUpperCase()}</p>
                 <p className="text-[10px] text-slate-400 font-bold uppercase">{order.status || 'Processing'} • ₹{order.totalAmount}</p>
               </div>
-              <ChevronRight size={16} className="text-slate-300 group-hover:text-[#00a2a4] transition-colors" />
+              <ChevronRight size={16} className="text-slate-300 group-hover:text-[#0057FF] transition-colors" />
             </div>
           )) : (
             <p className="text-center py-8 text-[10px] font-bold text-slate-400 uppercase tracking-widest">No recent orders found</p>
@@ -372,7 +372,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
       </div>
 
       {/* Health Reminders */}
-      <div className="bg-[#00a2a4] rounded-3xl sm:rounded-[40px] p-5 sm:p-8 text-white relative overflow-hidden shadow-2xl shadow-teal-100">
+      <div className="bg-[#0057FF] rounded-3xl sm:rounded-[40px] p-5 sm:p-8 text-white relative overflow-hidden shadow-2xl shadow-blue-100">
         <div className="absolute -top-10 -right-10 w-32 h-32 sm:w-40 sm:h-40 bg-white/10 rounded-full blur-3xl"></div>
         <div className="relative z-10">
           <h3 className="text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 mb-6 sm:mb-8">
@@ -381,7 +381,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
           </h3>
           <div className="space-y-4">
             <div className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-md border border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-white text-[#00a2a4] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-white text-[#0057FF] flex items-center justify-center">
                 <Zap size={20} fill="currentColor" />
               </div>
               <div>
@@ -389,7 +389,7 @@ const DashboardSection = ({ user, navigate, orders, ordersLoading }) => (
                 <p className="text-[9px] font-bold opacity-70 uppercase tracking-widest">Next dose: 08:30 PM</p>
               </div>
             </div>
-            <button className="w-full bg-white text-[#00a2a4] py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all">
+            <button className="w-full bg-white text-[#0057FF] py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all">
               Add New Reminder +
             </button>
           </div>
@@ -403,7 +403,7 @@ const IdentitySection = ({ isEditing, setIsEditing, formData, setFormData, handl
   <div className="space-y-8">
     <div className="flex justify-between items-center">
       <div>
-        <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter italic">Medical <span className="text-[#00a2a4]">Identity</span></h2>
+        <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter italic">Medical <span className="text-[#0057FF]">Identity</span></h2>
         <p className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Your encrypted health credentials</p>
       </div>
       <button
@@ -420,21 +420,21 @@ const IdentitySection = ({ isEditing, setIsEditing, formData, setFormData, handl
 
     {/* MODERN HORIZONTAL COMPACT ID CARD */}
     <div className="relative group max-w-3xl mx-auto overflow-hidden rounded-[32px] bg-slate-900 shadow-2xl p-[2px]">
-      <div className="absolute inset-0 bg-gradient-to-r from-teal-500 via-purple-500 to-orange-500 animate-gradient-xy opacity-40"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-orange-500 animate-gradient-xy opacity-40"></div>
       
       <div className="relative bg-slate-900 rounded-[30px] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 overflow-hidden">
         {/* Animated Background Graphics */}
-        <div className="absolute -top-10 -right-10 w-40 h-40 bg-teal-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"></div>
         <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-500/10 rounded-full blur-3xl"></div>
         
         {/* Profile Visual */}
         <div className="relative shrink-0">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-teal-500/30 p-1 bg-slate-800/50 backdrop-blur-xl relative z-10">
-            <div className="w-full h-full rounded-xl overflow-hidden bg-slate-700 flex items-center justify-center text-4xl font-black text-teal-400 italic">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-blue-500/30 p-1 bg-slate-800/50 backdrop-blur-xl relative z-10">
+            <div className="w-full h-full rounded-xl overflow-hidden bg-slate-700 flex items-center justify-center text-4xl font-black text-blue-400 italic">
                {formData.image ? <img src={formData.image} className="w-full h-full object-cover" /> : (formData.name?.charAt(0) || '?')}
             </div>
           </div>
-          <div className="absolute -bottom-2 -right-2 bg-teal-500 text-white p-1.5 rounded-lg shadow-lg z-20">
+          <div className="absolute -bottom-2 -right-2 bg-blue-500 text-white p-1.5 rounded-lg shadow-lg z-20">
             <BadgeCheck size={18} fill="currentColor" fillOpacity={0.2} />
           </div>
         </div>
@@ -446,7 +446,7 @@ const IdentitySection = ({ isEditing, setIsEditing, formData, setFormData, handl
               <h3 className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-tighter leading-none mb-1">
                 {formData.name || 'Anonymous User'}
               </h3>
-              <div className="flex items-center justify-center sm:justify-start gap-2 text-[10px] font-black text-teal-400 uppercase tracking-widest">
+              <div className="flex items-center justify-center sm:justify-start gap-2 text-[10px] font-black text-blue-400 uppercase tracking-widest">
                 <Crown size={12} fill="currentColor" fillOpacity={0.3} />
                 MediQuick+ Elite Member
               </div>
@@ -478,7 +478,7 @@ const IdentitySection = ({ isEditing, setIsEditing, formData, setFormData, handl
         </div>
         
         {/* Holographic scanner effect */}
-        <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-transparent via-teal-400 to-transparent animate-scan"></div>
+        <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-transparent via-blue-400 to-transparent animate-scan"></div>
       </div>
     </div>
 
@@ -492,14 +492,14 @@ const IdentitySection = ({ isEditing, setIsEditing, formData, setFormData, handl
         ].map((field) => (
           <div key={field.key} className="space-y-3">
             <label className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
-              <field.icon size={12} className="text-[#00a2a4]" />
+              <field.icon size={12} className="text-[#0057FF]" />
               {field.label}
             </label>
             {isEditing ? (
               <input
                 type={field.type}
                 disabled={field.key === 'email'}
-                className={`w-full bg-slate-50 border-2 border-transparent focus:border-[#00a2a4] rounded-2xl px-6 py-4 text-sm font-bold outline-none transition-all text-slate-800 ${field.key === 'email' ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className={`w-full bg-slate-50 border-2 border-transparent focus:border-[#0057FF] rounded-2xl px-6 py-4 text-sm font-bold outline-none transition-all text-slate-800 ${field.key === 'email' ? 'opacity-50 cursor-not-allowed' : ''}`}
                 value={formData[field.key]}
                 onChange={(e) => setFormData({ ...formData, [field.key]: e.target.value })}
               />
@@ -537,7 +537,7 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
         {!showAddForm && (
           <button 
             onClick={() => setShowAddForm(true)}
-            className="bg-[#00a2a4] text-white px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-teal-100 active:scale-95 flex items-center gap-2"
+            className="bg-[#0057FF] text-white px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-blue-100 active:scale-95 flex items-center gap-2"
           >
             <Plus size={16} /> Add New Address
           </button>
@@ -550,13 +550,13 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[40px] border border-[#00a2a4] shadow-xl shadow-teal-50 overflow-hidden"
+            className="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[40px] border border-[#0057FF] shadow-xl shadow-blue-50 overflow-hidden"
           >
             <form onSubmit={submitAdd} className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Hub Type</label>
                 <select 
-                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#00a2a4]"
+                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#0057FF]"
                   value={newAddr.type}
                   onChange={e => setNewAddr({...newAddr, type: e.target.value})}
                 >
@@ -568,7 +568,7 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Phone Hub</label>
                 <input 
-                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#00a2a4]"
+                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#0057FF]"
                   placeholder="+91 XXXXX XXXXX"
                   value={newAddr.phone}
                   onChange={e => setNewAddr({...newAddr, phone: e.target.value})}
@@ -577,7 +577,7 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
               <div className="md:col-span-2 space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Physical Address</label>
                 <textarea 
-                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#00a2a4] min-h-[100px]"
+                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#0057FF] min-h-[100px]"
                   placeholder="Street, Landmark, City, State, Pincode"
                   value={newAddr.address}
                   onChange={e => setNewAddr({...newAddr, address: e.target.value})}
@@ -587,14 +587,14 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
                 <input 
                   type="checkbox" 
                   id="isDefault" 
-                  className="w-5 h-5 accent-[#00a2a4]"
+                  className="w-5 h-5 accent-[#0057FF]"
                   checked={newAddr.isDefault}
                   onChange={e => setNewAddr({...newAddr, isDefault: e.target.checked})}
                 />
                 <label htmlFor="isDefault" className="text-xs font-bold text-slate-600 uppercase tracking-widest">Set as Primary Location</label>
               </div>
               <div className="md:col-span-2 flex gap-4 pt-4">
-                <button type="submit" className="flex-1 bg-[#00a2a4] text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest">Confirm Location</button>
+                <button type="submit" className="flex-1 bg-[#0057FF] text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest">Confirm Location</button>
                 <button type="button" onClick={() => setShowAddForm(false)} className="px-8 bg-slate-100 text-slate-500 rounded-2xl text-[10px] font-black uppercase tracking-widest">Cancel</button>
               </div>
             </form>
@@ -605,14 +605,14 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {addresses.length > 0 ? addresses.map((addr) => (
           <div key={addr._id} className={`bg-white p-8 rounded-[40px] border transition-all relative group cursor-pointer ${
-            addr.isDefault ? 'border-[#00a2a4] shadow-xl shadow-teal-50' : 'border-slate-100 hover:border-slate-200'
+            addr.isDefault ? 'border-[#0057FF] shadow-xl shadow-blue-50' : 'border-slate-100 hover:border-slate-200'
           }`}>
             {addr.isDefault && (
-              <div className="absolute top-6 right-6 bg-teal-50 text-[#00a2a4] px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest flex items-center gap-1">
+              <div className="absolute top-6 right-6 bg-blue-50 text-[#0057FF] px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest flex items-center gap-1">
                 <CheckCircle size={10} /> Primary
               </div>
             )}
-            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-colors ${addr.isDefault ? 'bg-[#00a2a4] text-white' : 'bg-slate-50 text-slate-400 group-hover:bg-[#00a2a4] group-hover:text-white'}`}>
+            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-colors ${addr.isDefault ? 'bg-[#0057FF] text-white' : 'bg-slate-50 text-slate-400 group-hover:bg-[#0057FF] group-hover:text-white'}`}>
               <MapPin size={24} />
             </div>
             <h4 className="text-lg font-black text-slate-900 uppercase italic tracking-tighter mb-2">{addr.type}</h4>
@@ -641,19 +641,19 @@ const AddressesSection = ({ addresses, handleAddAddress, handleRemoveAddress }) 
 const WalletSection = () => (
   <div className="space-y-8">
     <div>
-      <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter italic">Health <span className="text-[#00a2a4]">Wallet</span></h2>
+      <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter italic">Health <span className="text-[#0057FF]">Wallet</span></h2>
       <p className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Credits, rewards and transaction history</p>
     </div>
 
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div className="lg:col-span-1 bg-[#00a2a4] rounded-[40px] p-8 text-white shadow-2xl relative overflow-hidden h-fit">
+      <div className="lg:col-span-1 bg-[#0057FF] rounded-[40px] p-8 text-white shadow-2xl relative overflow-hidden h-fit">
         <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-white/10 rounded-full blur-[80px]"></div>
         <div className="relative z-10">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-70 mb-2">Available Balance</p>
           <h3 className="text-5xl font-black italic tracking-tighter mb-10">₹0.00</h3>
           
           <div className="space-y-3">
-            <button className="w-full bg-white text-[#00a2a4] py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl active:scale-95 transition-all">
+            <button className="w-full bg-white text-[#0057FF] py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl active:scale-95 transition-all">
               Top Up Wallet
             </button>
             <p className="text-[9px] text-center font-bold opacity-60 uppercase tracking-widest">Locked for Secure Transactions</p>
@@ -663,7 +663,7 @@ const WalletSection = () => (
 
       <div className="lg:col-span-2 bg-white rounded-[40px] border border-slate-100 p-8 shadow-sm">
         <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-8 flex items-center gap-2">
-          <History className="text-[#00a2a4]" size={18} />
+          <History className="text-[#0057FF]" size={18} />
           Transaction Hub
         </h3>
         <div className="space-y-4">
@@ -709,11 +709,11 @@ const SettingsSection = ({ handleLogout, handleChangePassword }) => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="bg-white rounded-[40px] border border-[#00a2a4] p-8 shadow-2xl relative overflow-hidden"
+            className="bg-white rounded-[40px] border border-[#0057FF] p-8 shadow-2xl relative overflow-hidden"
           >
             <div className="flex justify-between items-center mb-8">
               <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
-                <Key className="text-[#00a2a4]" size={18} />
+                <Key className="text-[#0057FF]" size={18} />
                 Secure Password Update
               </h3>
               <button onClick={() => setShowPasswordForm(false)} className="p-2 bg-slate-50 rounded-xl text-slate-400 hover:text-red-500"><X size={18} /></button>
@@ -724,7 +724,7 @@ const SettingsSection = ({ handleLogout, handleChangePassword }) => {
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Old Hub Password</label>
                 <input 
                   type={showOld ? 'text' : 'password'}
-                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#00a2a4]"
+                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#0057FF]"
                   value={passwords.oldPassword}
                   onChange={e => setPasswords({...passwords, oldPassword: e.target.value})}
                   required
@@ -736,7 +736,7 @@ const SettingsSection = ({ handleLogout, handleChangePassword }) => {
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">New Secure Password</label>
                 <input 
                   type={showNew ? 'text' : 'password'}
-                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#00a2a4]"
+                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#0057FF]"
                   value={passwords.newPassword}
                   onChange={e => setPasswords({...passwords, newPassword: e.target.value})}
                   required
@@ -748,14 +748,14 @@ const SettingsSection = ({ handleLogout, handleChangePassword }) => {
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Confirm New Hub Password</label>
                 <input 
                   type="password"
-                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#00a2a4]"
+                  className="w-full bg-slate-50 rounded-2xl px-6 py-4 text-sm font-bold outline-none border-2 border-transparent focus:border-[#0057FF]"
                   value={passwords.confirmPassword}
                   onChange={e => setPasswords({...passwords, confirmPassword: e.target.value})}
                   required
                 />
               </div>
 
-              <button type="submit" className="w-full bg-[#00a2a4] text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-teal-50 active:scale-95 transition-all">
+              <button type="submit" className="w-full bg-[#0057FF] text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-blue-50 active:scale-95 transition-all">
                 Finalize New Password
               </button>
             </form>

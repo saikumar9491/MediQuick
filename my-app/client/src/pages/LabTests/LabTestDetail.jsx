@@ -11,6 +11,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { getLabTestDetails } from '../../api/labTests';
+import BrandLoader from '../../components/common/BrandLoader';
 
 const LabTestDetail = () => {
   const { id } = useParams();
@@ -34,14 +35,7 @@ const LabTestDetail = () => {
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#FAFBFD] flex items-center justify-center pt-20">
-        <div className="animate-pulse flex flex-col items-center gap-4">
-          <div className="h-8 w-48 bg-slate-100 rounded" />
-          <div className="h-4 w-32 bg-slate-100 rounded" />
-        </div>
-      </div>
-    );
+    return <BrandLoader fullScreen={false} message="Loading Lab Test..." />;
   }
 
   if (!test) {
@@ -81,7 +75,7 @@ const LabTestDetail = () => {
           <div className="md:col-span-2 space-y-8">
             <div className="bg-white border border-slate-200/50 rounded-3xl p-6 sm:p-8 shadow-xs">
               <div className="flex items-center gap-2 mb-4">
-                <span className="text-[9px] font-black uppercase tracking-widest text-[#00a2a4] bg-[#00a2a4]/5 px-2.5 py-0.5 rounded-full">
+                <span className="text-[9px] font-black uppercase tracking-widest text-[#0057FF] bg-[#0057FF]/5 px-2.5 py-0.5 rounded-full">
                   {test.category}
                 </span>
                 <span className="text-[9px] font-black uppercase tracking-widest text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-emerald-100/50">
@@ -106,7 +100,7 @@ const LabTestDetail = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {test.parameters.map((param, idx) => (
                       <div key={idx} className="flex items-center gap-2.5 p-3 bg-slate-50 border border-slate-100 rounded-xl">
-                        <Activity size={12} className="text-[#00a2a4]" />
+                        <Activity size={12} className="text-[#0057FF]" />
                         <span className="text-xs font-bold text-slate-700">{param}</span>
                       </div>
                     ))}
@@ -131,7 +125,7 @@ const LabTestDetail = () => {
                 <div>
                   <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Sample Collection Type</h4>
                   <p className="text-xs text-slate-600 font-semibold flex items-center gap-1.5">
-                    <Droplet size={13} className="text-[#00a2a4]" /> {test.sampleType} Sample Required
+                    <Droplet size={13} className="text-[#0057FF]" /> {test.sampleType} Sample Required
                   </p>
                 </div>
               </div>
@@ -158,7 +152,7 @@ const LabTestDetail = () => {
                   )}
                 </div>
                 {hasDiscount && (
-                  <span className="text-[10px] font-black uppercase text-[#00a2a4] tracking-wider mt-1 block">
+                  <span className="text-[10px] font-black uppercase text-[#0057FF] tracking-wider mt-1 block">
                     Save {discountPercent}% on this profile
                   </span>
                 )}
